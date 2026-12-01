@@ -158,13 +158,35 @@ td.nm a{color:var(--ink)}
 .lang{font-family:var(--f-mono);font-size:11px;border:1px solid var(--rule);padding:1px 6px;border-radius:3px;width:max-content}
 
 /* Level switch + order */
-.wrap>header{order:0} #s-understand{order:1} #s-primer{order:2} #s-think{order:3} #s-watch{order:4} #s-ladder{order:5} #s-start{order:6} #s-lib{order:7} .wrap>footer{order:8}
+.wrap>header{order:0} #s-understand{order:1} #s-next{order:1} #s-primer{order:2} #s-think{order:3} #s-watch{order:4} #s-ladder{order:5} #s-start{order:6} #s-lib{order:7} .wrap>footer{order:8}
 .lvl-adv .beginner{display:none!important}
 .levelbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .levelbar nav{display:flex;flex-wrap:wrap;gap:6px 14px}
 .levelbar nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 .levelbar nav a:hover{color:var(--accent)}
 .beg-note{background:var(--accent-soft);padding:10px 14px;border-radius:4px;font-size:15px}
+
+/* Next steps */
+#s-next{order:1}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.phase{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:18px 18px 8px;display:grid;gap:4px;align-content:start;min-width:0}
+.phase.hl{border-top:4px solid var(--accent)}
+.phase h3{font-size:22px;font-weight:700}
+.phase .when{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.steps li{border-top:1px solid var(--rule)}
+.steps label{display:grid;grid-template-columns:22px 28px minmax(0,1fr);gap:8px;padding-block:12px;cursor:pointer;align-items:start}
+.steps input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--ok)}
+.steps .num{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;color:var(--accent)}
+.steps .txt{font-size:15px;display:grid;gap:4px}
+.steps .txt strong{font-size:16px}
+.steps .txt a{font-size:14px}
+.steps li.ok .txt{color:var(--muted)}
+.steps li.ok .txt strong{text-decoration:line-through;text-decoration-color:var(--ok)}
+.progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:8px;background:var(--rule);border-radius:999px;overflow:hidden;max-width:360px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.skip{font-size:15px;color:var(--muted);border-left:2px solid var(--rule);padding-left:12px}
 
 /* Understand AI */
 .spectrum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
@@ -231,13 +253,24 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
       <span class="mono" style="color:var(--muted)">View</span>
       <button class="chip" id="lvAdv" aria-pressed="true">Advanced</button>
       <button class="chip" id="lvBeg" aria-pressed="false">+ Beginner foundations</button>
-      <nav aria-label="Sections"><a href="#s-understand">Understand AI</a><a href="#s-think">Think ahead</a><a href="#s-watch">Watch &amp; build</a><a href="#s-ladder">Practice</a><a href="#s-start" class="beginner">Start here</a><a href="#s-lib" class="beginner">Library</a></nav>
+      <nav aria-label="Sections"><a href="#s-next">Next steps</a><a href="#s-understand">Understand AI</a><a href="#s-think">Think ahead</a><a href="#s-watch">Watch &amp; build</a><a href="#s-ladder">Practice</a><a href="#s-start" class="beginner">Start here</a><a href="#s-lib" class="beginner">Library</a></nav>
     </div>
     <div class="legend">
       <span><span class="badge b-ok">checked</span> link and details confirmed in a web search on 1 Dec 2026</span>
       <span><span class="badge b-warn">not re-checked</span> resource exists, but I could not confirm the exact link today</span>
     </div>
   </header>
+
+  <section id="s-next" aria-labelledby="next-h" style="display:grid;gap:20px">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Your next steps</span>
+      <h2 id="next-h">From reading to doing: 13 steps</h2>
+      <p>The plan that follows from everything on this page. Start with one task at work and one small project at home. Each step builds on the one before. Tick steps off as you go; ticks are saved in this browser.</p>
+      <div class="progress"><div class="bar" aria-hidden="true"><i id="nbar"></i></div><span class="mono" id="ncount" style="color:var(--muted)"></span></div>
+    </div>
+    <div class="phases" id="phases"></div>
+    <p class="skip"><strong>Skip for now:</strong> certifications, Power BI and SQL deep dives (you have them), and paid cohorts like the Blackboat Summer School. Those only make sense once you have a real use case and your employer pays. <strong>Starting a new role?</strong> Do steps 1–3 in your first weeks: you'll be writing down how the place works anyway, so do it in a form an AI can use.</p>
+  </section>
 
   <section id="s-understand" aria-labelledby="und-h" style="display:grid;gap:24px">
     <div class="sec-head">
@@ -830,6 +863,34 @@ const FOLLOW = [
  ["Christian Martinez: AI for Finance","https://www.youtube.com/@christianmartinezAIforFinance/videos","The most practical FP&A-specific AI channel: prompts, datasets, Claude and Python."]
 ];
 document.getElementById("follow").innerHTML = FOLLOW.map(([n,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(d)}</span></li>`).join("");
+
+// Next steps
+const PHASES = [
+ ["At work","This week","Find out what you're allowed to use",[
+  ["Ask which AI tools are approved for confidential financial data","Ask IT or compliance: Copilot in M365? Copilot CLI with which data? Claude or ChatGPT Enterprise? Everything else depends on this answer, and it protects you.",[["IMY: GDPR & generative AI","https://www.imy.se/en/news/national-guidelines-for-generative-ai-in-public-administration-are-launched/"],["EU AI literacy Q&A","https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"]]],
+  ["Pick one recurring task","More than 2 hours a month and a clear output, e.g. month-end variance commentary or the forecast roll-forward.",[]]]],
+ ["At work","Next 30 days","Build your harness on that one task",[
+  ["Start a knowledge file in an approved place","Reporting calendar, materiality thresholds, KPI definitions, internal terms, who owns which number, and \"never do\" rules. Add to it every time the AI gets something wrong because it lacked context.",[["Why: The Organizational AI Gap","https://www.oneusefulthing.org/p/the-organizational-ai-gap"]]],
+  ["Turn the task into one skill or agent in Copilot CLI","Run it alongside your normal process for two month-ends before you trust it.",[["GitHub ep. 6","https://www.youtube.com/watch?v=-yKALFS5ewY"],["Net Ninja #9","https://www.youtube.com/watch?v=qunjUnH7W6U"]]],
+  ["Keep the learning log","What worked, what failed, what was interestingly wrong. It takes 5 minutes per task.",[["MIT SMR: compound benefits","https://sloanreview.mit.edu/article/how-to-reap-compound-benefits-from-generative-ai"]]],
+  ["Set permissions from the start","Allow only what the task needs, deny pushing, sending and deleting, and never use /yolo on real data.",[["Allowing tools (GitHub Docs)","https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools"]]]]],
+ ["At work","Within 90 days","Make it visible",[
+  ["Measure it","Hours before and after, error rate, and how many edits you made to the AI's draft. Numbers convince a CFO; anecdotes don't.",[]],
+  ["Offer finance as the company's \"Lab\"","Mollick's Leadership, Lab and Crowd. Show the result in one page, IBCS-style, with the controls question answered: who checks, where's the audit trail.",[["Leadership, Lab, and Crowd","https://www.oneusefulthing.org/p/making-ai-work-leadership-lab-and"]]],
+  ["Teach one colleague","Explaining it shows you the gaps in your own setup.",[]]]],
+ ["Personally","Ongoing","Keep learning by doing",[
+  ["Weekly habit: 1 hour","One essay from \"Think ahead\" plus one video from \"Watch & build\", and try its \"try this after\" step the same week. Reading without trying doesn't stick.",[["Think ahead","#s-think"],["Watch & build","#s-watch"]]],
+  ["Write your personal operating manual","A private file with your methods only: variance-analysis structure, review checklist, prompt patterns, writing style. No company names, numbers or people. It moves with you to every tool and every job.",[]],
+  ["Build one small thing at home in Claude Code","A budget, a reading tracker or a family planner. It's the safest place to learn agents, MCP and permissions, because no company data is at risk.",[["Magnussen: Ultimate tutorial","https://www.youtube.com/watch?v=vLwfguLz_qQ"]]],
+  ["Watch the Magnussen livestream (2 Dec, 17:00)","He shows how Blackboat sets up its internal MCP tools. It's the closest thing to his paid course content, for free.",[["Channel","https://www.youtube.com/@christophmagnussen"]]]]]
+];
+let nsDone = {}; try{ nsDone = JSON.parse(localStorage.getItem("fpaShelfSteps")||"{}")||{} }catch(e){ nsDone = {} }
+let stepNo = 0;
+document.getElementById("phases").innerHTML = PHASES.map(([who,when,h,steps],pi)=>`<div class="phase${pi===1?' hl':''}"><span class="when">${esc(who)} · ${esc(when)}</span><h3>${esc(h)}</h3><ol class="steps">${steps.map(([t,d,links])=>{ stepNo++; const k="s"+stepNo;
+  return `<li class="${nsDone[k]?'ok':''}"><label><input type="checkbox" id="ns-${k}" data-k="${k}" ${nsDone[k]?'checked':''}><span class="num">${stepNo}</span><span class="txt"><strong>${esc(t)}</strong><span>${esc(d)}</span>${links.length?`<span>${links.map(([l,u])=>`<a href="${esc(u)}"${u.startsWith('#')?'':' target="_blank" rel="noopener"'}>${esc(l)} ↗</a>`).join(" · ")}</span>`:""}</span></label></li>`; }).join("")}</ol></div>`).join("");
+function nsUpdate(){ const n=Object.values(nsDone).filter(Boolean).length; document.getElementById("ncount").textContent=`${n} of ${stepNo} done`; document.getElementById("nbar").style.width=(100*n/stepNo)+"%"; }
+document.getElementById("phases").addEventListener("change",e=>{ const c=e.target; if(!c.dataset.k) return; nsDone[c.dataset.k]=c.checked; c.closest("li").classList.toggle("ok",c.checked); try{localStorage.setItem("fpaShelfSteps",JSON.stringify(nsDone))}catch(err){} nsUpdate(); });
+nsUpdate();
 
 // Level switch
 const wrapEl = document.querySelector(".wrap");
