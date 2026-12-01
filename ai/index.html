@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="icon" href="https://kaig78.github.io/public/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://kaig78.github.io/public/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://kaig78.github.io/public/apple-touch-icon.png">
+<title>AI-Enabled FP&amp;A Shelf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a magazine issue in the Next Shelf style. Masthead, "start here" path, primer + practice ladder, then the filterable library. */
+:root{
+  --paper:#eef0f3; --sheet:#f8f9fb; --ink:#14161b; --muted:#454b5a; --rule:#cfd3db;
+  --accent:#2337c6; --accent-ink:#ffffff; --accent-soft:#e3e7fb;
+  --ok:#1f7a4d; --warn:#9a5b00; --warn-soft:#fbefd9; --ok-soft:#dcefe4;
+  --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111318; --sheet:#181b22; --ink:#e8e9ee; --muted:#bcc2cf; --rule:#2b303b;
+  --accent:#8f9cff; --accent-ink:#0d0f1a; --accent-soft:#232a4d;
+  --ok:#6fd3a0; --warn:#f0b65a; --warn-soft:#3a2d14; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111318; --sheet:#181b22; --ink:#e8e9ee; --muted:#bcc2cf; --rule:#2b303b;
+  --accent:#8f9cff; --accent-ink:#0d0f1a; --accent-soft:#232a4d;
+  --ok:#6fd3a0; --warn:#f0b65a; --warn-soft:#3a2d14; --ok-soft:#173326; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:56px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+p{margin:0}
+
+/* Masthead */
+.mast{border-top:6px solid var(--ink);border-bottom:1px solid var(--rule);padding-block:18px 28px;display:grid;gap:18px}
+.mast-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted)}
+.mast h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.02em}
+.mast h1 em{font-weight:500;color:var(--accent)}
+.dek{max-width:68ch;font-size:19px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:14px;align-items:center}
+.badge{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+
+/* Section heads */
+.sec-head{display:grid;gap:8px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+.sec-head p{max-width:70ch;color:var(--muted)}
+
+/* Start here */
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.path li{background:var(--sheet);padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.path .n{font-family:var(--f-display);font-size:40px;font-weight:800;line-height:1;color:var(--accent)}
+.path h3{font-size:20px;font-weight:700}
+.path p{font-size:15px;color:var(--muted)}
+.path .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
+
+/* Primer */
+.primer{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 36px}
+.concept{display:grid;gap:6px;min-width:0}
+.concept h3{font-size:22px;font-weight:700}
+.concept .fin{font-size:15px;border-left:2px solid var(--accent);padding-left:12px;color:var(--ink)}
+.concept .fin b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:block;font-weight:500}
+
+/* Ladder */
+.ladder{display:grid;gap:0;border-top:1px solid var(--rule)}
+.rung{display:grid;grid-template-columns:120px 1fr;gap:20px;padding-block:20px;border-bottom:1px solid var(--rule)}
+.rung .lvl{display:flex;flex-direction:column;gap:6px}
+.rung .lvl strong{font-family:var(--f-display);font-size:28px;line-height:1}
+.rung h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.rung .body{display:grid;gap:8px;min-width:0}
+.rung ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.rung .uses{font-size:14px;color:var(--muted)}
+.guard{background:var(--warn-soft);color:var(--ink);padding:14px 16px;border-radius:4px;font-size:15px}
+.guard b{color:var(--warn)}
+@media (max-width:600px){.rung{grid-template-columns:1fr;gap:8px}.rung .lvl{flex-direction:row;align-items:baseline;gap:10px}}
+
+/* Library controls */
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-family:var(--f-mono);font-size:12px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ctl{font-family:var(--f-mono);font-size:13px;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;max-width:100%}
+#q{flex:1 1 220px;min-width:0}
+.count{color:var(--muted);margin-left:auto}
+
+/* Cards */
+.area{display:grid;gap:14px}
+.area h3.areah{font-size:26px;font-weight:700;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.area h3.areah span{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.done{opacity:.6}
+.card-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted)}
+.card h4{font-family:var(--f-display);font-size:21px;font-weight:700;margin:0;line-height:1.15}
+.card h4 a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+.card h4 a:hover{color:var(--accent)}
+.card .why{font-size:15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}
+.kv dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0;min-width:0}
+.card-foot{margin-top:auto;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.note{font-size:13px;color:var(--warn)}
+.lv{display:inline-flex;gap:2px;vertical-align:middle}
+.lv i{width:10px;height:6px;background:var(--rule);display:block}
+.lv i.on{background:var(--accent)}
+.tick{font-family:var(--f-mono);font-size:12px;background:none;border:1px solid var(--rule);color:var(--muted);border-radius:4px;padding:4px 8px;cursor:pointer}
+.tick[aria-pressed="true"]{border-color:var(--ok);color:var(--ok)}
+
+/* Table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--sheet);cursor:pointer;white-space:nowrap}
+th[aria-sort="ascending"]::after{content:" ▲"} th[aria-sort="descending"]::after{content:" ▼"}
+td.nm{font-weight:600;min-width:200px}
+td.nm a{color:var(--ink)}
+.empty{padding:24px;color:var(--muted);text-align:center}
+
+footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font-size:14px;display:grid;gap:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>(function(){try{fetch("https://gym-calendar-tau.vercel.app/api/s?p="+encodeURIComponent(location.pathname)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width,{keepalive:true,mode:"no-cors"})}catch(e){}})()</script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="mast-top mono"><span>The Shelf · Special issue</span><span>1 December 2026 · Malmö</span></div>
+    <h1>The AI-Enabled <em>FP&amp;A</em> Shelf</h1>
+    <p class="dek">A curated library for an FP&amp;A manager who works in Excel, PowerPoint and GitHub Copilot CLI. It covers 13 areas, from how language models actually work to safe automation, model risk and board-level storytelling. It starts with a ten-step path, a short AI primer and a practice ladder. The full library is below, and you can filter it or view it as a table.</p>
+    <div class="legend">
+      <span><span class="badge b-ok">checked</span> link and details confirmed in a web search on 1 Dec 2026</span>
+      <span><span class="badge b-warn">not re-checked</span> resource exists, but I could not confirm the exact link today</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="start-h">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Start here</span>
+      <h2 id="start-h">Ten resources, in this order</h2>
+      <p>The order matters. First learn what the tools are and where they fail, then prompting, the rules you work under, safe automation, and finally the modelling and communication habits that make AI output trustworthy.</p>
+    </div>
+    <ol class="path" id="path"></ol>
+  </section>
+
+  <section aria-labelledby="primer-h">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">AI fundamentals</span>
+      <h2 id="primer-h">Six ideas that explain most AI behaviour</h2>
+      <p>You don't need the maths. These six concepts explain why AI is brilliant at drafting variance commentary and unreliable at adding up a trial balance. Each one ends with what it means for finance work.</p>
+    </div>
+    <div class="primer" id="primer"></div>
+  </section>
+
+  <section aria-labelledby="ladder-h">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Practice ladder</span>
+      <h2 id="ladder-h">Eight exercises, from prompt to agent</h2>
+      <p>Each exercise uses a real FP&amp;A task and builds on the one before. Every rung lists the library resources it draws on.</p>
+    </div>
+    <p class="guard"><b>Ground rule for every exercise:</b> use synthetic or anonymised data unless the tool is approved by your company for confidential financials. No real salaries, customer names or unpublished results in consumer AI tools. Under GDPR and the EU AI Act, where the data goes is your responsibility.</p>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <section aria-labelledby="lib-h" style="display:grid;gap:18px">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">The library</span>
+      <h2 id="lib-h">All resources</h2>
+      <p>Every entry has the eight fields you asked for. Tick "done" to track what you have worked through. The ticks are saved in this browser only.</p>
+    </div>
+    <div class="controls" role="search">
+      <div class="row">
+        <input id="q" class="ctl" type="search" placeholder="Search name, skill, why…" aria-label="Search resources">
+        <select id="fArea" class="ctl" aria-label="Area"></select>
+        <select id="fFormat" class="ctl" aria-label="Format"></select>
+        <select id="fLevel" class="ctl" aria-label="Difficulty">
+          <option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+        </select>
+      </div>
+      <div class="row">
+        <button class="chip" id="cFree" aria-pressed="false">Free only</button>
+        <button class="chip" id="cEU" aria-pressed="false">EU / Nordic</button>
+        <button class="chip" id="cOpen" aria-pressed="false">Hide done</button>
+        <span class="mono count" id="count"></span>
+        <button class="chip" id="vCards" aria-pressed="true">Cards</button>
+        <button class="chip" id="vTable" aria-pressed="false">Table</button>
+      </div>
+    </div>
+    <div id="lib"></div>
+  </section>
+
+  <footer>
+    <p>Research method: each resource was looked up in web searches on 1 December 2026, preferring official documentation, publisher pages and the authors' own sites. Time estimates are rough planning figures, not official course lengths, unless the provider states one. Prices and availability change, so check the provider's page before paying.</p>
+    <p>Not included on purpose: resources I could not confirm still exist, and paid "AI for finance" bootcamps with no public syllabus.</p>
+  </footer>
+</div>
+
+<script>
+const AREAS = {
+  genai:"Generative AI fundamentals & limits", prompt:"Prompt engineering for finance", copilot:"Copilot CLI, agents, MCP & safe automation",
+  excel:"Excel: formulas, Power Query, modelling", sql:"SQL for finance analysts", python:"Python for finance",
+  pbi:"Power BI & data modelling", fpa:"FP&A practice", model:"Modelling standards & model risk",
+  dq:"Data quality, controls & auditability", gov:"AI governance, privacy & responsible AI",
+  comm:"Business partnering & storytelling", future:"Future FP&A & decision support"
+};
+// f: format, l: level, c: checked (true) or not re-checked (false), free: true/false, eu: EU/Nordic relevance
+const R = [
+// GenAI fundamentals
+{id:"gaie",a:"genai",n:"Generative AI for Everyone (DeepLearning.AI, Andrew Ng)",u:"https://www.coursera.org/learn/generative-ai-for-everyone",f:"Course",l:"Beginner",t:"≈6 h",free:false,c:true,
+ w:"The clearest non-technical overview of what generative AI can and can't do at work, including cost and how to pick use cases.",s:"Judging where AI fits in a process, and explaining it to leadership",wh:"Week 1. Before you automate anything.",note:"Paid on Coursera (subscription or certificate). Coursera offers a free trial and financial aid."},
+{id:"eoai",a:"genai",n:"Elements of AI (University of Helsinki), also in Swedish",u:"https://course.elementsofai.com/",f:"Course",l:"Beginner",t:"≈30–50 h (2 hp at Linköping)",free:true,c:true,eu:true,
+ w:"Nordic, free and available in Swedish. It gives the broader AI picture (machine learning, probability, neural networks), not only chatbots.",s:"AI vocabulary and basic probabilistic thinking",wh:"Alongside step 1 if you want depth, or to share with your team in Swedish.",note:"Swedish version launched 2019; check the site for the current language list."},
+{id:"karp",a:"genai",n:"Deep Dive into LLMs like ChatGPT (Andrej Karpathy)",u:"https://www.youtube.com/watch?v=7xTGNNLPyMI",f:"Video",l:"Intermediate",t:"3.5 h",free:true,c:true,
+ w:"Explains pre-training, fine-tuning and why models hallucinate, in plain language from someone who built them. After this, model failures stop being surprising.",s:"A working mental model of LLMs: tokens, training stages, limits",wh:"After the intro course, over two or three evenings."},
+{id:"3b1b",a:"genai",n:"Neural networks series (3Blue1Brown)",u:"https://www.3blue1brown.com/topics/neural-networks",f:"Video",l:"Intermediate",t:"≈3 h",free:true,c:false,
+ w:"Visual explanations of neural networks and transformers. Useful if you like to see the mechanism.",s:"Intuition for how transformers process text",wh:"Optional, if Karpathy leaves you curious about the mechanics.",note:"Well-known series; I could not confirm the exact page in today's search."},
+{id:"coint",a:"genai",n:"Co-Intelligence (Ethan Mollick, 2024)",u:"https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/",f:"Book",l:"Beginner",t:"≈6 h",free:false,c:true,
+ w:"Practical rules for working alongside AI (co-worker, coach, reviewer), written by a Wharton professor who tests these tools on real work.",s:"Working habits with AI and choosing tasks to delegate",wh:"Early, as a commute or holiday read."},
+{id:"ouf",a:"genai",n:"One Useful Thing (Ethan Mollick's newsletter)",u:"https://www.oneusefulthing.org/",f:"Newsletter",l:"Beginner",t:"10 min / week",free:true,c:false,
+ w:"Keeps you current on what the newest models can do, without vendor hype.",s:"Staying current",wh:"Ongoing.",note:"Newsletter confirmed; the address was not in today's results."},
+
+// Prompt engineering
+{id:"anpo",a:"prompt",n:"Prompt engineering overview (Claude docs)",u:"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",f:"Documentation",l:"Beginner",t:"2–3 h",free:true,c:true,
+ w:"Official, vendor-maintained techniques: be clear and direct, give examples, structure input, let the model think. They transfer to Copilot and ChatGPT too.",s:"Structured prompts with context, examples and output format",wh:"Week 2. Keep it open while you build your prompt library."},
+{id:"anpt",a:"prompt",n:"Prompt Engineering Interactive Tutorial (Anthropic, GitHub)",u:"https://github.com/anthropics/prompt-eng-interactive-tutorial",f:"Course",l:"Intermediate",t:"≈8 h",free:true,c:true,
+ w:"Hands-on notebooks: role prompting, separating data from instructions, output formatting, chaining. Good practice for reusable finance prompts.",s:"Prompt patterns you can test and repeat",wh:"After the overview, if you want deliberate practice.",note:"Needs an API key; written for Claude 3, so follow the current docs where they differ."},
+{id:"nbou",a:"prompt",n:"AI + Finance newsletter (Nicolas Boucher)",u:"https://nicolasboucher.kit.com/posts",f:"Newsletter",l:"Beginner",t:"10 min / issue",free:true,c:true,
+ w:"Ready-made prompts for finance tasks (reporting, analysis, Excel) from a former finance controller. Good for ideas, though it's promotional at times.",s:"Finance-specific prompt ideas",wh:"Ongoing, for use-case inspiration."},
+{id:"mave",a:"prompt",n:"Advanced ChatGPT for Finance (Boucher & Martinez, Maven)",u:"https://maven.com/nicolas-boucher/advanced-chatgpt-for-finance",f:"Course",l:"Intermediate",t:"Cohort, several weeks",free:false,c:true,
+ w:"Live cohort taught by two finance practitioners (one runs finance analytics at Kraft Heinz). Only worth it if you learn better with deadlines.",s:"Applied AI workflows for analysis and reporting",wh:"Optional, after you've done the free material.",note:"Listed at $599 at the time of search."},
+
+// Copilot CLI
+{id:"ghcb",a:"copilot",n:"GitHub Copilot CLI for Beginners (free course)",u:"https://developer.microsoft.com/blog/get-started-with-github-copilot-cli-a-free-hands-on-course/",f:"Course",l:"Beginner",t:"8 chapters, ≈6 h",free:true,c:true,
+ w:"Hands-on introduction to the tool you already use, from first session to agents. Fills gaps you didn't know you had.",s:"Fluent day-to-day Copilot CLI use",wh:"Week 3, before writing agents."},
+{id:"ghab",a:"copilot",n:"About GitHub Copilot CLI (GitHub Docs)",u:"https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli",f:"Documentation",l:"Beginner",t:"1 h",free:true,c:true,
+ w:"The official description of what the CLI can touch: trusted folders, tools, approvals. Read it before you point the CLI at finance files.",s:"Understanding the CLI's security model",wh:"Before your first automation."},
+{id:"ghat",a:"copilot",n:"Allowing and denying tools (GitHub Docs)",u:"https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",f:"Documentation",l:"Intermediate",t:"1 h",free:true,c:true,
+ w:"How to allow only what a job needs (e.g. allow shell(python) but deny git push). Deny rules beat allow rules, even with --allow-all.",s:"Least-privilege permissions for safe automation",wh:"Each time you set up a repeatable automation."},
+{id:"ghag",a:"copilot",n:"Invoking custom agents (GitHub Docs)",u:"https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/invoke-custom-agents",f:"Documentation",l:"Intermediate",t:"1–2 h",free:true,c:true,
+ w:"Agents live in .github/agents or ~/.copilot/agents and run with their own context. That makes reusable specialists possible, such as a 'model reviewer' or a 'variance commentator'.",s:"Packaging repeatable FP&A tasks as agents",wh:"Practice ladder rung 5."},
+{id:"ghcr",a:"copilot",n:"Copilot CLI command reference (GitHub Docs)",u:"https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",f:"Documentation",l:"Intermediate",t:"Reference",free:true,c:true,
+ w:"Every flag in one place: --agent, --allow-tool, --deny-tool, MCP options.",s:"Precise control of sessions",wh:"Look things up as you need them."},
+{id:"ghmc",a:"copilot",n:"Model Context Protocol in Copilot (GitHub Docs)",u:"https://docs.github.com/en/copilot/concepts/customizations/mcp",f:"Documentation",l:"Intermediate",t:"1 h",free:true,c:true,
+ w:"How Copilot connects to external tools and data through MCP. It's the basis for any read-only link to a data warehouse or planning tool.",s:"Connecting AI to data sources safely",wh:"Before rung 7 of the ladder."},
+{id:"mcpi",a:"copilot",n:"Model Context Protocol: introduction & spec",u:"https://modelcontextprotocol.io/docs/getting-started/intro",f:"Documentation",l:"Advanced",t:"2–4 h",free:true,c:true,
+ w:"The vendor-neutral source on MCP hosts, clients, servers, tools and resources. Useful when you need to judge whether a third-party MCP server is safe for finance data.",s:"Evaluating and designing MCP connections",wh:"When you move past built-in servers."},
+
+// Excel
+{id:"xdyn",a:"excel",n:"Dynamic array formulas and spilled array behavior (Microsoft Support)",u:"https://support.microsoft.com/en-us/excel/dynamic-array-formulas-and-spilled-array-behavior",f:"Documentation",l:"Intermediate",t:"1 h",free:true,c:true,
+ w:"FILTER, SORT, UNIQUE and spill ranges replace whole helper-column blocks in reporting packs, and they're what AI-generated formulas increasingly use.",s:"Modern formula design",wh:"When you rebuild a report or check formulas that AI wrote."},
+{id:"xpq",a:"excel",n:"Power Query documentation (Microsoft Learn)",u:"https://learn.microsoft.com/en-us/power-query/",f:"Documentation",l:"Intermediate",t:"Reference + 5–10 h practice",free:true,c:false,
+ w:"Repeatable, auditable data prep inside Excel. For many month-end imports it's a safer automation than AI scripts.",s:"Repeatable ETL in Excel",wh:"Whenever you clean the same export twice.",note:"Official docs hub; the exact URL was not in today's results."},
+{id:"xlg",a:"excel",n:"Leila Gharani / XelPlus (YouTube and courses)",u:"https://www.xelplus.com/about-leila-gharani/",f:"Video",l:"Beginner",t:"10–20 min per video",free:true,c:true,
+ w:"An Excel MVP with clear, practical videos on dynamic arrays, LET, Power Query and Copilot in Excel. Some courses are paid.",s:"Excel techniques, quick refreshers",wh:"Ongoing, when you need a specific technique.",note:"Her YouTube channel is linked from this page."},
+{id:"xpy",a:"excel",n:"Introduction to Python in Excel (Microsoft Support)",u:"https://support.microsoft.com/en-US/excel/python/introduction-to-python-in-excel",f:"Documentation",l:"Intermediate",t:"2 h",free:true,c:true,
+ w:"Run pandas inside a cell. The calculations happen in Microsoft's cloud, which matters for data handling. It's a bridge between Excel and Python.",s:"Using Python without leaving Excel",wh:"When a calculation is awkward in formulas.",note:"Needs a paid Microsoft 365 licence with desktop apps."},
+
+// SQL
+{id:"sqlb",a:"sql",n:"SQLBolt",u:"https://sqlbolt.com/",f:"Course",l:"Beginner",t:"3–5 h",free:true,c:true,
+ w:"Short interactive lessons in the browser. Enough SQL to pull your own GL or sales extracts instead of waiting for IT.",s:"SELECT, JOIN, GROUP BY",wh:"Month 2."},
+{id:"mode",a:"sql",n:"Mode SQL Tutorial",u:"https://mode.com/sql-tutorial/",f:"Course",l:"Intermediate",t:"8–12 h",free:true,c:true,
+ w:"Analytics-oriented: aggregations, window functions and joins on business data, which are the tools for running totals, YTD and period comparisons.",s:"Window functions and analytical queries",wh:"After SQLBolt."},
+
+// Python
+{id:"atbs",a:"python",n:"Automate the Boring Stuff with Python, 3rd ed., ch. 14: Excel",u:"https://automatetheboringstuff.com/3e/chapter14.html",f:"Book",l:"Beginner",t:"3–4 h (chapter)",free:true,c:true,
+ w:"Free online and very practical: read, write and format .xlsx files with openpyxl. That's the core of most finance automation.",s:"Scripting Excel files",wh:"Month 2, before the reconciliation exercise."},
+{id:"pyda",a:"python",n:"Python for Data Analysis, 3rd ed. (Wes McKinney)",u:"https://wesmckinney.com/book/",f:"Book",l:"Intermediate",t:"20–30 h",free:true,c:true,
+ w:"Written by the creator of pandas, and free online. Covers groupby, merges, pivots and time series, which are the operations behind reconciliations and variance cuts.",s:"pandas data wrangling",wh:"As your Python reference once basics click."},
+{id:"kagp",a:"python",n:"Kaggle Learn: Pandas",u:"https://www.kaggle.com/learn/pandas",f:"Course",l:"Beginner",t:"≈4 h",free:true,c:false,
+ w:"Short browser exercises with no setup. A fast way into pandas before the McKinney book.",s:"pandas basics",wh:"Month 2.",note:"Course confirmed; the exact URL was not in today's results."},
+{id:"opxl",a:"python",n:"openpyxl documentation",u:"https://openpyxl.readthedocs.io/",f:"Documentation",l:"Intermediate",t:"Reference",free:true,c:true,
+ w:"The library Copilot will reach for when it writes Excel output. Knowing it lets you review what the AI wrote.",s:"Formatted Excel output from Python",wh:"While building ladder rung 4."},
+{id:"mpl",a:"python",n:"Matplotlib quick start guide",u:"https://matplotlib.org/stable/users/explain/quick_start.html",f:"Documentation",l:"Intermediate",t:"2 h",free:true,c:false,
+ w:"Charts for automated packs and checks (e.g. forecast vs actual plots).",s:"Charting from Python",wh:"When automating chart output.",note:"Official docs; the exact URL was not checked today."},
+
+// Power BI
+{id:"star",a:"pbi",n:"Understand star schema and the importance for Power BI (Microsoft Learn)",u:"https://learn.microsoft.com/power-bi/guidance/star-schema",f:"Documentation",l:"Intermediate",t:"1–2 h",free:true,c:true,
+ w:"Facts vs dimensions is the most important modelling idea for Power BI, and it's the same logic as clean planning data.",s:"Dimensional data modelling",wh:"Before building any Power BI model."},
+{id:"pl300",a:"pbi",n:"PL-300 Power BI Data Analyst study guide (Microsoft Learn)",u:"https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",f:"Course",l:"Intermediate",t:"40–60 h (full path)",free:true,c:true,
+ w:"Free structured path: prepare, model, visualise, deploy. Taking the exam is optional, but the learning path is solid.",s:"End-to-end Power BI",wh:"Months 3–4, if Power BI is part of your role."},
+{id:"idax",a:"pbi",n:"Introducing DAX video course (SQLBI)",u:"https://www.sqlbi.com/p/introducing-dax-video-course/",f:"Course",l:"Beginner",t:"≈4 h",free:true,c:true,
+ w:"Free course from the leading DAX experts. It covers filter context, CALCULATE and time intelligence, and also applies to Power Pivot in Excel.",s:"DAX measures",wh:"Once you have a star schema."},
+{id:"dgdax",a:"pbi",n:"The Definitive Guide to DAX, 3rd ed. (Russo & Ferrari)",u:"https://www.sqlbi.com/books/the-definitive-guide-to-dax-third-edition/",f:"Book",l:"Advanced",t:"40+ h",free:false,c:true,
+ w:"The reference for DAX (3rd ed. Dec 2025). Read it when measures start behaving in ways you can't explain.",s:"Advanced DAX and evaluation context",wh:"Reference, later."},
+
+// FP&A
+{id:"jalx",a:"fpa",n:"Financial Planning & Analysis and Performance Management (Jack Alexander, Wiley)",u:"https://books.wiley.com/titles/9781119491484",f:"Book",l:"Intermediate",t:"20–30 h",free:false,c:true,
+ w:"The broadest FP&A textbook: drivers, forecasting, dashboards, KPIs, business partnering. It comes with tools on a companion site.",s:"Driver-based planning and performance management",wh:"As the FP&A backbone, read by chapter."},
+{id:"ibb",a:"fpa",n:"Implementing Beyond Budgeting, 2nd ed. (Bjarte Bogsnes)",u:"https://www.oreilly.com/library/view/implementing-beyond-budgeting/9781119152477/",f:"Book",l:"Intermediate",t:"8–10 h",free:false,c:true,eu:true,
+ w:"Nordic practice from Equinor (Statoil) and Borealis: rolling forecasts, separating targets from forecasts, dynamic resource allocation. Very close to how Scandinavian companies think.",s:"Rolling forecasts and adaptive planning",wh:"When you redesign the budget process."},
+{id:"tibb",a:"fpa",n:"This Is Beyond Budgeting (Bogsnes, Wiley 2023)",u:"https://www.wiley-vch.de/en/areas-interest/finance-economics-law/this-is-beyond-budgeting-978-1-394-17124-8",f:"Book",l:"Beginner",t:"5–6 h",free:false,c:true,eu:true,
+ w:"A shorter, newer take than the 2016 book. Easier to hand to a CFO or business partners.",s:"Arguing for adaptive planning",wh:"Before proposing process changes."},
+{id:"fppy",a:"fpa",n:"Forecasting: Principles and Practice, the Pythonic Way (Hyndman et al.)",u:"https://otexts.com/fpppy/",f:"Book",l:"Advanced",t:"30–40 h",free:true,c:true,
+ w:"The standard forecasting textbook, free online, now in Python. Covers baselines, ETS, ARIMA and forecast accuracy, plus new chapters on neural and foundation models.",s:"Statistical forecasting and accuracy measurement",wh:"Ladder rung 6, then as a reference."},
+{id:"fpat",a:"fpa",n:"FP&A Trends (International FP&A Board)",u:"https://fpa-trends.com/",f:"Community",l:"Intermediate",t:"1 h / month",free:true,c:true,eu:true,
+ w:"A practitioner community founded in Europe, with webinars, research and in-person boards (e.g. Zurich). The current theme is 'Leading FP&A change in the AI era'.",s:"Benchmarking practice with peers",wh:"Monthly webinars, ongoing.",note:"Check the site for a Nordic chapter; I didn't find one in today's search."},
+{id:"afp",a:"fpa",n:"Certified Corporate FP&A Professional (AFP)",u:"https://fpacert.financialprofessionals.org/certification/finance-certifications",f:"Course",l:"Advanced",t:"100+ h",free:false,c:true,
+ w:"The main FP&A credential: modelling, forecasting, budgeting, partnering. Mostly relevant if you want a formal credential.",s:"Structured, certified FP&A knowledge",wh:"Optional, later."},
+{id:"fpaq",a:"fpa",n:"FP&A Tomorrow / FP&A Unlocked podcast (Paul Barnhurst)",u:"https://podcasts.apple.com/us/podcast/fp-a-tomorrow/id1738654158",f:"Podcast",l:"Beginner",t:"30–45 min / episode",free:true,c:true,
+ w:"Interviews with FP&A leaders on tools, careers and AI. The host is 'The FP&A Guy', formerly of FP&A Today.",s:"Industry practice and career insight",wh:"Commute listening."},
+
+// Model risk
+{id:"icfm",a:"model",n:"ICAEW Financial Modelling Code",u:"https://www.icaew.com/technical/technology/excel-community/improve-your-financial-modelling-practice",f:"Documentation",l:"Intermediate",t:"2–3 h",free:true,c:true,eu:true,
+ w:"A free European professional-body code for well-built models. It's guidance, not a checklist. Use it to review AI-built models as well as your own.",s:"Model structure, review and documentation",wh:"Before building or inheriting a major model."},
+{id:"icrv",a:"model",n:"How to review a spreadsheet (ICAEW)",u:"https://www.icaew.com/technical/technology/excel/how-to-review-a-spreadsheet",f:"Documentation",l:"Intermediate",t:"1–2 h",free:true,c:true,eu:true,
+ w:"A practical review method you can turn into an AI 'model reviewer' agent's instructions.",s:"Systematic model review",wh:"Ladder rung 5."},
+{id:"fast",a:"model",n:"The FAST Standard (Flexible, Appropriate, Structured, Transparent)",u:"https://www.fast-standard.org/",f:"Documentation",l:"Advanced",t:"4–6 h",free:true,c:false,
+ w:"Detailed modelling rules (one formula per row, no hardcodes in calculations, consistent time flow). Strict but very effective for model risk.",s:"Model design discipline",wh:"When you set team modelling standards.",note:"Edition 02c (2019) confirmed; I could not open the official download page today."},
+{id:"eusp",a:"model",n:"EuSpRIG horror stories (European Spreadsheet Risks Interest Group)",u:"https://eusprig.org/research-info/horror-stories/",f:"Documentation",l:"Beginner",t:"1 h",free:true,c:false,eu:true,
+ w:"A catalogue of real spreadsheet failures with financial impact. It makes the case for model controls, and for checking AI-made models.",s:"Model risk awareness",wh:"When you need to convince others controls matter.",note:"Long-running site; not confirmed in today's search."},
+
+// Data quality & controls
+{id:"dqf",a:"dq",n:"Data Quality Fundamentals (Moses, Gavish, Vorwerck, O'Reilly 2022)",u:"https://www.oreilly.com/library/view/data-quality-fundamentals/9781098112035/",f:"Book",l:"Intermediate",t:"10–12 h",free:false,c:true,
+ w:"How data breaks in pipelines and how to detect it (freshness, volume, schema, distribution). It translates directly into checks on planning and ERP feeds.",s:"Data validation and monitoring",wh:"When you automate data flows."},
+{id:"icp",a:"dq",n:"Twenty principles for good spreadsheet practice (ICAEW)",u:"https://www.icaew.com/technical/technology/excel-community/twenty-principles",f:"Documentation",l:"Beginner",t:"1 h",free:true,c:false,eu:true,
+ w:"The foundation of the Modelling Code. Short enough to share with the whole team.",s:"Spreadsheet controls culture",wh:"Team onboarding.",note:"Confirmed to exist; the exact URL may differ slightly."},
+{id:"coso",a:"dq",n:"COSO Internal Control: Integrated Framework",u:"https://www.coso.org/",f:"Documentation",l:"Advanced",t:"Reference",free:true,c:false,
+ w:"The control framework auditors use. Its 17 principles give you the language for documenting AI-assisted processes so they stay auditable.",s:"Control design and documentation",wh:"When an automation touches reported numbers.",note:"Framework confirmed; I didn't open coso.org today. The full framework is paid, but summaries are free."},
+
+// Governance
+{id:"aiac",a:"gov",n:"AI literacy: questions & answers (European Commission, AI Act Art. 4)",u:"https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",f:"Documentation",l:"Beginner",t:"1 h",free:true,c:true,eu:true,
+ w:"Since Feb 2025, EU employers using AI must support staff AI literacy. This official Q&A explains what that means in practice. A Swedish version exists.",s:"Understanding your obligations under the AI Act",wh:"Week 2, and when you write team AI guidelines.",note:"A 2026 amendment (Digital Omnibus) may have changed Art. 4's wording. Check before you rely on it."},
+{id:"aiae",a:"gov",n:"EU AI Act explorer (artificialintelligenceact.eu)",u:"https://artificialintelligenceact.eu/",f:"Documentation",l:"Intermediate",t:"Reference",free:true,c:true,eu:true,
+ w:"A readable, searchable version of the AI Act by article. It's unofficial; the legally binding text is on EUR-Lex.",s:"Looking up AI Act articles quickly",wh:"Reference."},
+{id:"imy",a:"gov",n:"IMY: GDPR and generative AI guidance (Integritetsskyddsmyndigheten)",u:"https://www.imy.se/en/news/national-guidelines-for-generative-ai-in-public-administration-are-launched/",f:"Documentation",l:"Intermediate",t:"2–3 h",free:true,c:true,eu:true,
+ w:"Guidance from the Swedish data protection authority on using generative AI under GDPR. It's written for the public sector, but the reasoning applies to any company handling personal data in prompts (e.g. salary planning).",s:"GDPR-safe use of AI with personal data",wh:"Before using AI on HR or customer-level data.",note:"More IMY material in Swedish: search 'AI' on imy.se."},
+{id:"nist",a:"gov",n:"NIST AI RMF: Generative AI Profile (NIST AI 600-1)",u:"https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",f:"Documentation",l:"Advanced",t:"3–4 h",free:true,c:true,
+ w:"A structured catalogue of generative AI risks (confabulation, data privacy, information security) with suggested controls. It's American and voluntary, but widely used as a checklist.",s:"AI risk assessment",wh:"When you write an AI use policy or assess a new tool."},
+
+// Communication
+{id:"swd",a:"comm",n:"Storytelling with Data (Cole Nussbaumer Knaflic)",u:"https://www.oreilly.com/library/view/storytelling-with-data/9781119002253/",f:"Book",l:"Beginner",t:"6–8 h",free:false,c:true,
+ w:"Teaches you to pick the right chart, remove clutter and focus attention. It shows straight away in monthly packs and PowerPoint.",s:"Chart choice and decluttering",wh:"Month 1, then before every important deck."},
+{id:"pyr",a:"comm",n:"The Pyramid Principle, 3rd ed. (Barbara Minto, 2026)",u:"https://www.pearson.com/en-gb/subject-catalog/p/the-pyramid-principle/P200000015259/9781292763255",f:"Book",l:"Intermediate",t:"8–10 h",free:false,c:true,
+ w:"The McKinsey method for leading with the answer. It's also the best structure to ask AI for when it drafts commentary.",s:"Executive writing structure",wh:"Before board papers. Also use it as a prompt template."},
+{id:"ibcs",a:"comm",n:"IBCS: International Business Communication Standards (ISO 24896)",u:"https://www.ibcs.com/standards/",f:"Documentation",l:"Intermediate",t:"4–6 h",free:true,c:true,eu:true,
+ w:"A European standard notation for reports (actual vs plan vs forecast shown consistently), now aligned with ISO 24896. It's common in DACH and Nordic finance teams.",s:"Consistent, readable management reports",wh:"When you redesign a reporting pack.",note:"The standards are CC BY-SA licensed; the official PDF is free for members."},
+
+// Future
+{id:"aimf",a:"future",n:"AI Mastery for Finance Professionals (Glenn Hopper, 2024)",u:"https://akademibokhandeln.se/bok/ai-mastery-for-finance-professionals/9781637353530",f:"Book",l:"Intermediate",t:"10–12 h",free:false,c:true,
+ w:"Written for finance professionals by a former CFO: machine learning concepts, generative AI, finance use cases and the data foundations they need.",s:"Mapping AI techniques to finance problems",wh:"Month 2–3."},
+{id:"airc",a:"future",n:"AI-Ready CFO (Wiley, Nov 2026)",u:"https://www.akademibokhandeln.se/bok/ai-ready-cfo/9781394415885",f:"Book",l:"Intermediate",t:"8–10 h",free:false,c:true,
+ w:"Brand new and multi-author (Hopper among the contributors). It covers evaluating and rolling out AI and analytics in finance, including a 90-day pilot model.",s:"Leading AI adoption in a finance function",wh:"When you plan a team pilot.",note:"Published just now; there are no reviews to judge it by yet."},
+{id:"ffin",a:"future",n:"Future Finance podcast (Glenn Hopper & Paul Barnhurst)",u:"https://podcasts.apple.com/au/podcast/id1746076126",f:"Podcast",l:"Beginner",t:"30–45 min / episode",free:true,c:true,
+ w:"Weekly conversations on AI in finance, including how Claude, Copilot and Excel agents change workflows in 2026. It's the most current source on this list.",s:"Staying current on AI in finance",wh:"Ongoing."},
+{id:"dsfb",a:"future",n:"Data Science for Business (Provost & Fawcett)",u:"https://www.oreilly.com/library/view/data-science-for/9781449374273/",f:"Book",l:"Intermediate",t:"15–20 h",free:false,c:true,
+ w:"Teaches data-analytic thinking: when a prediction is useful, how to judge a model, and expected-value framing. These ideas sit under every predictive analytics pitch.",s:"Judging predictive models and their business value",wh:"Before buying or building a predictive forecasting tool."}
+];
+
+const START = [
+ ["gaie","Learn what generative AI is good and bad at, in business terms."],
+ ["karp","Understand why models hallucinate and why they're weak at arithmetic."],
+ ["anpo","Learn the prompt structure you'll reuse in every finance task."],
+ ["aiac","Know the rules you already work under in the EU."],
+ ["ghcb","Get fluent in the tool you already have."],
+ ["ghat","Learn least-privilege permissions before you automate real files."],
+ ["atbs","Script Excel files: the basis of most finance automation."],
+ ["icfm","Use a professional standard to judge any model, human-built or AI-built."],
+ ["swd","Make the output land with executives."],
+ ["ffin","Stay current. The field changes monthly."]
+];
+
+const PRIMER = [
+ ["It predicts the next word","A language model writes the most likely continuation of its input. It has no built-in sense of truth, only of what usually comes next. Fluent text tells you nothing about whether it's correct.","Fluent variance commentary can still invent a driver. Every number and causal claim needs a source you can point to."],
+ ["Tokens and the context window","Models read text in chunks called tokens, and can only see a limited amount at once. Anything outside the window, such as last month's pack or a tab you didn't paste, doesn't exist for the model.","Give it the exact table, the period, the materiality threshold and the audience every time. Don't assume it remembers."],
+ ["Hallucination and arithmetic","Models make up plausible facts and are unreliable at long calculations done 'in their head'. That's how they work, not a bug that will be fixed next quarter.","Never let a model compute a total in prose. Have it write a formula or Python code that does the maths, then check the result."],
+ ["Tools make it reliable","When a model can run code, query data or read files (through Copilot CLI or MCP), it does the maths with real tools. That moves reliability from the model to something you can test.","The pattern to aim for: the AI writes the script, the script does the calculation, and you review the script and the reconciliation."],
+ ["Where your data goes","Consumer chat tools, enterprise tools and local scripts handle data differently: training use, storage location, retention. GDPR and the EU AI Act make this your responsibility.","Unpublished results, salaries and customer data go only into tools your company has approved for them. When unsure, use anonymised data."],
+ ["Test it like a model","AI output varies from run to run. Professionals keep a small test set of known inputs with correct answers and re-run it when prompts or models change.","Keep five past months with signed-off commentary as your test set. A new prompt has to match their quality before it goes live."]
+];
+
+const LADDER = [
+ ["1","Starter","Variance commentary with a checklist",["Take an anonymised actual-vs-budget table with 10 lines.","Prompt it with the role, audience, materiality threshold and Pyramid structure (answer first).","Tick every number and driver against the source; log what it got wrong."],["anpo","pyr"]],
+ ["1","Starter","Build your personal prompt library",["Write 5 reusable prompts: month-end commentary, email to a budget owner, explain this formula, critique this slide, challenge my assumptions.","Each has placeholders for the data, the audience and the output format.","Store them in a text file in a Git repo, so they're versioned like code."],["anpt","nbou"]],
+ ["2","Builder","Formula explainer and modernizer",["Point Copilot at an inherited workbook and ask it to explain the logic of a key sheet.","Ask for a rewrite with LET / dynamic arrays.","Prove it's equivalent with 3 test cases before you replace anything."],["xdyn","icrv"]],
+ ["2","Builder","Reconciliation script with Copilot CLI",["In a sandbox folder, put two Excel exports (e.g. ERP vs planning tool) with synthetic data.","Ask Copilot CLI for a pandas + openpyxl script that matches by account and cost centre and writes exceptions to a formatted .xlsx.","Run it with only shell(python) allowed and git push denied. Read the script before trusting the output."],["atbs","pyda","opxl","ghat"]],
+ ["3","Practitioner","A 'model reviewer' custom agent",["Write an agent in .github/agents with instructions based on the ICAEW review method and FAST rules: hardcodes, broken ranges, inconsistent formulas.","Give it read-only tools.","Run it on a model you know well and compare its findings with yours."],["ghag","icfm","fast"]],
+ ["3","Practitioner","A statistical forecast baseline",["Take 36 months of revenue (or synthetic data).","Build naïve, seasonal naïve and ETS forecasts in Python, following FPP's Pythonic chapters.","Compare their accuracy (MAPE/MASE) with your team's judgmental forecast for the last 6 months."],["fppy","pyda"]],
+ ["4","Advanced","A read-only data connection with MCP",["Make a SQLite copy of an anonymised GL extract.","Connect it to Copilot CLI through an MCP server with read-only access.","Ask analytical questions; check every answer with your own SQL; keep the query log as an audit trail."],["ghmc","mcpi","mode"]],
+ ["4","Advanced","Executive one-pager with an AI red team",["Let AI draft an IBCS-styled one-page variance summary from your checked numbers.","You rewrite the key message yourself.","Then ask the AI: 'You are the CFO. Which 5 questions would you ask?' Answer them before the meeting."],["ibcs","swd","pyr"]]
+];
+
+const byId = Object.fromEntries(R.map(r=>[r.id,r]));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lvN = {Beginner:1,Intermediate:2,Advanced:3};
+const lvBar = l => `<span class="lv" aria-label="${l}">${[1,2,3].map(i=>`<i class="${i<=lvN[l]?'on':''}"></i>`).join("")}</span>`;
+const badge = r => r.c ? `<span class="badge b-ok">checked</span>` : `<span class="badge b-warn">not re-checked</span>`;
+
+// Done state (per-browser convenience)
+let done = {};
+try{ done = JSON.parse(localStorage.getItem("fpaShelfDone")||"{}")||{} }catch(e){ done = {} }
+const saveDone = () => { try{ localStorage.setItem("fpaShelfDone", JSON.stringify(done)) }catch(e){} };
+
+// Start here
+document.getElementById("path").innerHTML = START.map(([id,why],i)=>{
+  const r = byId[id];
+  return `<li><span class="n">${i+1}</span><h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a></h3><p>${esc(why)}</p><div class="meta mono"><span>${r.f}</span><span>·</span><span>${r.t}</span><span>·</span><span>${r.free?"Free":"Paid"}</span></div></li>`;
+}).join("");
+
+// Primer
+document.getElementById("primer").innerHTML = PRIMER.map(([h,b,f])=>`<div class="concept"><h3>${esc(h)}</h3><p>${esc(b)}</p><p class="fin"><b>In FP&amp;A</b>${esc(f)}</p></div>`).join("");
+
+// Ladder
+document.getElementById("ladder").innerHTML = LADDER.map(([n,lab,h,steps,uses])=>`<div class="rung"><div class="lvl"><strong>${n}</strong><span class="mono">${lab}</span></div><div class="body"><h3>${esc(h)}</h3><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="uses"><span class="mono">Uses:</span> ${uses.map(u=>`<a href="${esc(byId[u].u)}" target="_blank" rel="noopener">${esc(byId[u].n)}</a>`).join(" · ")}</p></div></div>`).join("");
+
+// Library controls
+const st = {q:"",area:"",format:"",level:"",free:false,eu:false,open:false,view:"cards",sortK:"a",sortD:1};
+try{ const v = localStorage.getItem("fpaShelfView"); if(v==="table"||v==="cards") st.view=v }catch(e){}
+const fArea = document.getElementById("fArea"), fFormat = document.getElementById("fFormat");
+fArea.innerHTML = `<option value="">All 13 areas</option>` + Object.entries(AREAS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+fFormat.innerHTML = `<option value="">All formats</option>` + [...new Set(R.map(r=>r.f))].sort().map(f=>`<option>${f}</option>`).join("");
+
+function filtered(){
+  const q = st.q.toLowerCase();
+  return R.filter(r=>(!st.area||r.a===st.area)&&(!st.format||r.f===st.format)&&(!st.level||r.l===st.level)&&(!st.free||r.free)&&(!st.eu||r.eu)&&(!st.open||!done[r.id])
+    &&(!q||[r.n,r.w,r.s,r.wh,AREAS[r.a]].join(" ").toLowerCase().includes(q)));
+}
+function card(r){
+  return `<article class="card${done[r.id]?' done':''}">
+    <div class="card-top mono"><span>${r.f}</span><span>·</span>${lvBar(r.l)}<span>${r.l}</span><span>·</span><span>${r.free?"Free":"Paid"}</span>${r.eu?'<span>· EU/Nordic</span>':''}</div>
+    <h4><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a></h4>
+    <p class="why">${esc(r.w)}</p>
+    <dl class="kv"><dt>Skill</dt><dd>${esc(r.s)}</dd><dt>Time</dt><dd>${esc(r.t)}</dd><dt>When</dt><dd>${esc(r.wh)}</dd></dl>
+    ${r.note?`<p class="note">${esc(r.note)}</p>`:""}
+    <div class="card-foot">${badge(r)}<button class="tick" data-id="${r.id}" aria-pressed="${!!done[r.id]}">${done[r.id]?"✓ Done":"Mark done"}</button></div>
+  </article>`;
+}
+const COLS = [["n","Resource"],["a","Area"],["f","Format"],["l","Level"],["t","Time"],["w","Why it matters for FP&A"],["s","Skill built"],["wh","When to use"],["c","Link"]];
+function render(){
+  const list = filtered();
+  document.getElementById("count").textContent = `${list.length} of ${R.length} · ${Object.values(done).filter(Boolean).length} done`;
+  const lib = document.getElementById("lib");
+  if(!list.length){ lib.innerHTML = `<p class="empty">No resources match these filters. Clear the search or pick "All" in a dropdown.</p>`; return; }
+  if(st.view==="cards"){
+    lib.innerHTML = `<div style="display:grid;gap:40px">` + Object.keys(AREAS).filter(k=>list.some(r=>r.a===k)).map(k=>{
+      const items = list.filter(r=>r.a===k);
+      return `<section class="area"><h3 class="areah">${esc(AREAS[k])} <span class="mono">${items.length}</span></h3><div class="cards">${items.map(card).join("")}</div></section>`;
+    }).join("") + `</div>`;
+  } else {
+    const key = st.sortK, d = st.sortD;
+    const val = r => key==="l" ? lvN[r.l] : key==="a" ? Object.keys(AREAS).indexOf(r.a) : key==="c" ? (r.c?0:1) : String(r[key]).toLowerCase();
+    const rows = [...list].sort((x,y)=>{const a=val(x),b=val(y);return (a>b?1:a<b?-1:0)*d});
+    lib.innerHTML = `<div class="tbl-wrap"><table><thead><tr>${COLS.map(([k,l])=>`<th scope="col" data-k="${k}" aria-sort="${k===key?(d>0?'ascending':'descending'):'none'}" tabindex="0">${l}</th>`).join("")}<th scope="col">Done</th></tr></thead><tbody>${rows.map(r=>`<tr>
+      <td class="nm"><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a></td><td>${esc(AREAS[r.a])}</td><td>${r.f}</td><td>${lvBar(r.l)} ${r.l}</td><td>${esc(r.t)}</td>
+      <td>${esc(r.w)}</td><td>${esc(r.s)}</td><td>${esc(r.wh)}</td><td>${badge(r)}${r.note?`<div class="note" style="margin-top:4px">${esc(r.note)}</div>`:""}</td>
+      <td><button class="tick" data-id="${r.id}" aria-pressed="${!!done[r.id]}">${done[r.id]?"✓":"—"}</button></td></tr>`).join("")}</tbody></table></div>`;
+  }
+}
+const setPressed = (id,on)=>document.getElementById(id).setAttribute("aria-pressed",on);
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+fArea.addEventListener("change",e=>{st.area=e.target.value;render()});
+fFormat.addEventListener("change",e=>{st.format=e.target.value;render()});
+document.getElementById("fLevel").addEventListener("change",e=>{st.level=e.target.value;render()});
+[["cFree","free"],["cEU","eu"],["cOpen","open"]].forEach(([id,k])=>document.getElementById(id).addEventListener("click",()=>{st[k]=!st[k];setPressed(id,st[k]);render()}));
+function setView(v){st.view=v;setPressed("vCards",v==="cards");setPressed("vTable",v==="table");try{localStorage.setItem("fpaShelfView",v)}catch(e){};render()}
+document.getElementById("vCards").addEventListener("click",()=>setView("cards"));
+document.getElementById("vTable").addEventListener("click",()=>setView("table"));
+document.getElementById("lib").addEventListener("click",e=>{
+  const b = e.target.closest(".tick"); if(b){ done[b.dataset.id]=!done[b.dataset.id]; saveDone(); render(); return; }
+  const th = e.target.closest("th[data-k]"); if(th){ const k=th.dataset.k; st.sortD = st.sortK===k ? -st.sortD : 1; st.sortK=k; render(); }
+});
+document.getElementById("lib").addEventListener("keydown",e=>{ const th=e.target.closest("th[data-k]"); if(th&&(e.key==="Enter"||e.key===" ")){e.preventDefault();th.click()} });
+setView(st.view);
+</script>
+
+</body>
+</html>
