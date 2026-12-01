@@ -127,6 +127,94 @@ td.nm{font-weight:600;min-width:200px}
 td.nm a{color:var(--ink)}
 .empty{padding:24px;color:var(--muted);text-align:center}
 
+/* Watch & build */
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:24px}
+@media (max-width:760px){.feature{grid-template-columns:1fr;padding:18px}}
+.feature h3{font-size:30px;font-weight:800}
+.feature .col{display:grid;gap:12px;align-content:start;min-width:0}
+.frame{display:grid;gap:4px}
+.frame b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.chips5{display:flex;flex-wrap:wrap;gap:6px}
+.chips5 span{font-family:var(--f-mono);font-size:12px;border:1px solid var(--accent);color:var(--accent);padding:3px 8px;border-radius:999px}
+.course{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:6px}
+.course h4{font-family:var(--f-display);font-size:20px;margin:0}
+.course ol{margin:0;padding-left:20px;font-size:15px;display:grid;gap:3px}
+.course .facts{font-size:14px;color:var(--muted)}
+.live{background:var(--accent-soft);padding:10px 14px;border-radius:4px;font-size:15px}
+.vgroup{display:grid;gap:12px}
+.vgroup h3{font-size:24px;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.vgroup h3 span{font-family:var(--f-body);font-size:15px;font-weight:400;color:var(--muted)}
+.vlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.vlist li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--rule)}
+@media (max-width:600px){.vlist li{grid-template-columns:1fr;gap:6px}}
+.vmeta{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.vmeta strong{color:var(--ink);font-family:var(--f-body);font-size:15px;text-transform:none;letter-spacing:0}
+.vbody{display:grid;gap:4px;min-width:0}
+.vbody a.t{font-family:var(--f-display);font-size:19px;font-weight:700;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--rule)}
+.vbody a.t:hover{color:var(--accent)}
+.vbody p{font-size:15px}
+.vbody .try{color:var(--muted)}
+.vbody .try b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);font-weight:500}
+.lang{font-family:var(--f-mono);font-size:11px;border:1px solid var(--rule);padding:1px 6px;border-radius:3px;width:max-content}
+
+/* Level switch + order */
+.wrap>header{order:0} #s-understand{order:1} #s-primer{order:2} #s-think{order:3} #s-watch{order:4} #s-ladder{order:5} #s-start{order:6} #s-lib{order:7} .wrap>footer{order:8}
+.lvl-adv .beginner{display:none!important}
+.levelbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.levelbar nav{display:flex;flex-wrap:wrap;gap:6px 14px}
+.levelbar nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.levelbar nav a:hover{color:var(--accent)}
+.beg-note{background:var(--accent-soft);padding:10px 14px;border-radius:4px;font-size:15px}
+
+/* Understand AI */
+.spectrum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:860px){.spectrum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.spectrum{grid-template-columns:1fr}}
+.spectrum div{background:var(--sheet);padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.spectrum h3{font-size:21px;font-weight:700}
+.spectrum .who{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.spectrum p{font-size:15px}
+.spectrum .ex{color:var(--muted);font-size:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 32px;margin:0}
+.gloss div{padding-block:12px;border-bottom:1px solid var(--rule);min-width:0}
+.gloss dt{font-family:var(--f-display);font-size:19px;font-weight:700}
+.gloss dd{margin:4px 0 0;font-size:15px}
+.gloss dd i{color:var(--muted)}
+.harness{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:20px}
+@media (max-width:760px){.harness{grid-template-columns:1fr}}
+.harness svg{width:100%;height:auto;max-width:420px}
+.harness svg text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.harness svg .ring{fill:none;stroke:var(--accent);stroke-width:1.5}
+.harness svg .core{fill:var(--accent)}
+.harness svg .core-t{fill:var(--accent-ink);font-weight:500}
+.harness svg .soft{fill:var(--accent-soft);stroke:var(--rule)}
+
+/* Think ahead */
+.egroup{display:grid;gap:12px}
+.egroup h3{font-size:24px;font-weight:700}
+.essays{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.essay{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.essay .src{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.essay h4{font-family:var(--f-display);font-size:20px;margin:0;line-height:1.15}
+.essay h4 a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--rule)}
+.essay h4 a:hover{color:var(--accent)}
+.essay p{font-size:15px}
+.essay .fpa{border-left:2px solid var(--accent);padding-left:10px}
+.essay .fpa b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:500;display:block}
+.essay .note{margin-top:auto}
+.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--ok);border-radius:4px;padding:20px 22px}
+@media (max-width:760px){.teach{grid-template-columns:1fr}}
+.teach h3{font-size:26px;font-weight:800;grid-column:1/-1}
+.teach ol,.teach ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.teach h4{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);margin:0 0 8px;font-weight:500}
+.questions{counter-reset:q;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.questions li{counter-increment:q;padding:14px 16px;border:1px dashed var(--rule);border-radius:4px;font-size:16px;display:grid;gap:6px}
+.questions li::before{content:"Q" counter(q);font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.follow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px}
+.follow li{padding-block:10px;border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.follow a{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--ink)}
+.follow span{font-size:14px;color:var(--muted)}
+
 footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font-size:14px;display:grid;gap:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -138,23 +226,174 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
   <header class="mast">
     <div class="mast-top mono"><span>The Shelf · Special issue</span><span>1 December 2026 · Malmö</span></div>
     <h1>The AI-Enabled <em>FP&amp;A</em> Shelf</h1>
-    <p class="dek">A curated library for an FP&amp;A manager who works in Excel, PowerPoint and GitHub Copilot CLI. It covers 13 areas, from how language models actually work to safe automation, model risk and board-level storytelling. It starts with a ten-step path, a short AI primer and a practice ladder. The full library is below, and you can filter it or view it as a table.</p>
+    <p class="dek">For an FP&amp;A manager who already knows the tools and wants to go further. It explains how AI really works, including what a harness is, and gathers the best current thinking on how work will be organized. It also has hands-on videos for building your own setup and an eight-step practice ladder. The foundation links (courses, docs, books) are behind the "Beginner" switch.</p>
+    <div class="levelbar">
+      <span class="mono" style="color:var(--muted)">View</span>
+      <button class="chip" id="lvAdv" aria-pressed="true">Advanced</button>
+      <button class="chip" id="lvBeg" aria-pressed="false">+ Beginner foundations</button>
+      <nav aria-label="Sections"><a href="#s-understand">Understand AI</a><a href="#s-think">Think ahead</a><a href="#s-watch">Watch &amp; build</a><a href="#s-ladder">Practice</a><a href="#s-start" class="beginner">Start here</a><a href="#s-lib" class="beginner">Library</a></nav>
+    </div>
     <div class="legend">
       <span><span class="badge b-ok">checked</span> link and details confirmed in a web search on 1 Dec 2026</span>
       <span><span class="badge b-warn">not re-checked</span> resource exists, but I could not confirm the exact link today</span>
     </div>
   </header>
 
-  <section aria-labelledby="start-h">
+  <section id="s-understand" aria-labelledby="und-h" style="display:grid;gap:24px">
     <div class="sec-head">
-      <span class="mono" style="color:var(--accent)">Start here</span>
+      <span class="mono" style="color:var(--accent)">Understand AI</span>
+      <h2 id="und-h">Four kinds of "AI", and the harness around them</h2>
+      <p>"AI" covers very different technologies. Most confusion in meetings comes from mixing them up. Read left to right: each step needs less hand-written logic, and each is harder to predict exactly.</p>
+    </div>
+    <div class="spectrum">
+      <div><span class="who">1 · Rule-based ("heuristic")</span><h3>Humans write the rules</h3><p>If-then logic, scorecards, matching rules, expert systems. A <em>heuristic</em> is a rule of thumb ("flag anything over 5% and SEK 100k"). It's predictable, explainable and auditable, but it breaks on cases nobody wrote a rule for.</p><p class="ex">Finance: reconciliation matching rules, ERP approval workflows, Excel IF-logic, variance thresholds.</p></div>
+      <div><span class="who">2 · Machine learning (predictive)</span><h3>It learns patterns from data</h3><p>It's trained on historical examples to predict a number or a category. It's good at a well-defined question with lots of clean history. It only predicts; it doesn't explain or write.</p><p class="ex">Finance: statistical forecasts, anomaly and fraud detection, churn or payment-delay prediction.</p></div>
+      <div><span class="who">3 · Generative (LLMs)</span><h3>It produces new content</h3><p>It's trained on huge amounts of text to predict the next word, which makes it able to write, summarize, code and reason in language. It's flexible, but it can be confidently wrong, and it's weak at exact arithmetic and facts unless grounded in your data.</p><p class="ex">Finance: commentary drafts, formula writing, explaining a model, slide outlines, Python scripts.</p></div>
+      <div><span class="who">4 · Agentic</span><h3>An LLM in a loop with tools</h3><p>A generative model inside a <strong>harness</strong> that lets it plan, use tools (files, code, databases), check results and keep going until the task is done. It can do hours of work, so permissions and checks become the main design question.</p><p class="ex">Finance: an agent that pulls two exports, reconciles them, writes the exception file and drafts the email.</p></div>
+    </div>
+    <div class="harness">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Diagram: the model at the centre, wrapped by the harness ring of instructions, tools, memory, permissions and the loop">
+        <circle class="soft" cx="200" cy="130" r="118"/>
+        <circle class="ring" cx="200" cy="130" r="80"/>
+        <circle class="core" cx="200" cy="130" r="42"/>
+        <text class="core-t" x="200" y="134" text-anchor="middle">MODEL</text>
+        <text x="200" y="32" text-anchor="middle">system prompt &amp; rules</text>
+        <text x="92" y="92" text-anchor="middle">tools</text>
+        <text x="92" y="106" text-anchor="middle">(files, code,</text>
+        <text x="92" y="120" text-anchor="middle">MCP)</text>
+        <text x="308" y="99" text-anchor="middle">memory</text>
+        <text x="308" y="113" text-anchor="middle">(CLAUDE.md,</text>
+        <text x="308" y="127" text-anchor="middle">skills)</text>
+        <text x="96" y="186" text-anchor="middle">permissions</text>
+        <text x="96" y="200" text-anchor="middle">&amp; hooks</text>
+        <text x="304" y="186" text-anchor="middle">the loop:</text>
+        <text x="304" y="200" text-anchor="middle">plan→act→check</text>
+        <text x="200" y="236" text-anchor="middle">HARNESS = everything around the model</text>
+      </svg>
+      <div style="display:grid;gap:10px">
+        <h3 style="font-size:26px">What is a harness?</h3>
+        <p>The <strong>model</strong> (GPT, Claude, Gemini) is the engine. The <strong>harness</strong> is the car built around it: the hidden system prompt, the tools it may call, the memory files it reads at the start, the permission rules, and the loop that lets it act and check its own work. Claude Code, Codex, GitHub Copilot CLI and Copilot Cowork are all harnesses.</p>
+        <p>That's why the same model behaves differently in different products, as Magnussen and Simon Willison both point out. It's also why <em>your</em> part of the harness (instructions file, skills, deny rules) is where you get the most control. You can't change the model, but you can design the harness.</p>
+      </div>
+    </div>
+    <dl class="gloss" id="gloss"></dl>
+  </section>
+
+  <section id="s-think" aria-labelledby="think-h" style="display:grid;gap:32px">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Think ahead</span>
+      <h2 id="think-h">How work will be organized</h2>
+      <p>Essays and research on what changes when agents do hours of work: how organizations adopt AI, what managing agents looks like, and why the knowledge in your head becomes the scarce asset. Each card says what the piece argues and what it means for FP&amp;A.</p>
+    </div>
+
+    <article class="teach" aria-labelledby="teach-h">
+      <h3 id="teach-h">Should you write down what you know and teach it to the AI? Yes, and it may be the most valuable habit on this page.</h3>
+      <div>
+        <h4>Why it works</h4>
+        <p style="font-size:15px">Mollick's <em>Organizational AI Gap</em> makes the point directly: models are strong on general knowledge and weak on the inside knowledge of <em>your</em> organization. That means who owns which number, which cost centre is political, what the CFO always asks, and why Q3 always has that one adjustment. MIT Sloan finds that companies with systematic human–AI feedback loops are six times more likely to see substantial financial benefits. Magnussen calls the same idea "Compound": good results flow back into the context.</p>
+        <h4 style="margin-top:14px">How to start (30 minutes a week)</h4>
+        <ol>
+          <li><strong>A knowledge file</strong> (AGENTS.md / copilot-instructions): reporting calendar, materiality rules, KPI definitions, glossary of internal terms, naming conventions, "never do" rules.</li>
+          <li><strong>Skills for procedures</strong>: every task you explain twice becomes a skill (month-end commentary, forecast roll-forward, board-pack checks).</li>
+          <li><strong>A learning log</strong> after each AI task: <em>what worked, what failed, what was interestingly wrong</em> (MIT SMR). The third one is where tacit knowledge surfaces.</li>
+          <li><strong>A monthly review</strong>: move log insights into the knowledge file or a skill, and delete what's stale.</li>
+        </ol>
+      </div>
+      <div>
+        <h4>Work vs private: keep two separate layers</h4>
+        <ul>
+          <li><strong>Work layer (stays at work):</strong> anything with company names, numbers, people, systems or processes. It belongs to your employer and is often confidential. Keep it only in company-approved tools or repos. Never put it in a private Git repo or a personal AI account.</li>
+          <li><strong>Personal layer (yours to keep):</strong> your <em>methods</em>, meaning how you structure a variance analysis, your review checklist, your prompt patterns, your frameworks and your writing style. Write them in generic form (no client names; Magnussen uses code names in public too).</li>
+          <li><strong>People data:</strong> notes about colleagues ("X always pushes back on…") are personal data under GDPR. Keep them out of AI tools, or keep them role-based ("the CFO", "the BU controller").</li>
+          <li><strong>Payoff:</strong> the personal layer is your portable "operating manual". It makes every new tool or job faster to set up and shows the "deep knowledge" and "taste" Mollick calls the lasting human advantages.</li>
+        </ul>
+      </div>
+    </article>
+
+    <div id="egroups" style="display:grid;gap:36px"></div>
+
+    <div style="display:grid;gap:12px">
+      <h3 style="font-size:24px">Food for thought: questions to sit with</h3>
+      <ol class="questions">
+        <li>If an agent can produce the first full draft of the monthly pack overnight, what is your team's job in the morning: checking, explaining, or deciding?</li>
+        <li>Which 20% of what you know about the business is written down nowhere? What would happen if you wrote it down, and who should own that document?</li>
+        <li>Mollick says individual gains don't add up to company gains without Leadership, Lab and Crowd. Could finance be the company's "Lab", given that your outputs are measurable?</li>
+        <li>When a business partner asks for headcount, should "why can't AI do this?" become a standard budget question, as at Shopify? Who checks the answer?</li>
+        <li>Your controls assume a human made each step. What do segregation of duties, approval limits and the audit trail look like when an agent does the steps?</li>
+        <li>If agents do hours of work from one instruction, your edge is deciding what's worth doing and judging whether it's right (taste and agency). How do you build that skill in junior analysts who never did the grunt work?</li>
+      </ol>
+    </div>
+
+    <div style="display:grid;gap:12px">
+      <h3 style="font-size:24px">Blogs &amp; newsletters to follow</h3>
+      <ul class="follow" id="follow"></ul>
+    </div>
+  </section>
+
+  <section id="s-start" class="beginner" aria-labelledby="start-h">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Beginner foundations · Start here</span>
       <h2 id="start-h">Ten resources, in this order</h2>
       <p>The order matters. First learn what the tools are and where they fail, then prompting, the rules you work under, safe automation, and finally the modelling and communication habits that make AI output trustworthy.</p>
     </div>
     <ol class="path" id="path"></ol>
   </section>
 
-  <section aria-labelledby="primer-h">
+  <section id="s-watch" aria-labelledby="watch-h" style="display:grid;gap:28px">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Watch &amp; build</span>
+      <h2 id="watch-h">Practical setups, step by step</h2>
+      <p>Specific videos and guides that show how to set up an AI workbench, structure projects and context files, build agents and a safe harness, and apply it to FP&amp;A. Every video below was confirmed on YouTube or the creator's site on 1 December 2026.</p>
+    </div>
+
+    <article class="feature" aria-labelledby="cm-h">
+      <div class="col">
+        <span class="mono" style="color:var(--muted)">Creator in focus · German · ≈144k subscribers</span>
+        <h3 id="cm-h">Christoph Magnussen &amp; Blackboat</h3>
+        <p>He is CEO of Blackboat, a Hamburg consultancy that has been training companies on new ways of working since 2010. He posts a weekly YouTube video and a monthly live "KI-Deepdive", and hosts the podcast <em>AI to the DNA</em>. He works mostly in Claude Code and Codex and builds his workflows in code rather than in n8n or Zapier.</p>
+        <div class="frame"><b>Framework 1: the GenAI triangle</b><p>Every result depends on three levers: <strong>model</strong>, <strong>prompt</strong> and <strong>context</strong>. If the output is bad, ask which lever is weak before you rewrite the prompt.</p></div>
+        <div class="frame"><b>Framework 2: the 5C of agent work</b>
+          <div class="chips5"><span>Connect</span><span>Context</span><span>Collaborate</span><span>Check</span><span>Compound</span></div>
+          <p>Connect the tools and data. Give context through memory and markdown files. Work together with the agent first and delegate later. Always check the result. Feed good results back into the context so the setup improves over time.</p></div>
+        <div class="frame"><b>Setup rules he repeats</b>
+          <p>1. Keep <strong>logic, context, data and finished artifacts</strong> in separate layers. 2. Keep <strong>client or confidential data out of Git</strong>: Git is for code, not sensitive content. 3. The <strong>harness</strong> (rules, prompts and permissions around the model) explains why Claude Code, Codex and Copilot behave differently on the same model. 4. Use "intent design": state exactly what you want and how far the agent may go, then let it work out the steps. 5. In public, use code names for clients and projects.</p></div>
+        <p class="live"><strong>Live tomorrow, 2 Dec 2026 at 17:00:</strong> a livestream on how Blackboat builds its internal MCP-apps setup, with interactive connectors and data kept in your own database. <a href="https://www.youtube.com/@christophmagnussen" target="_blank" rel="noopener">Channel ↗</a></p>
+      </div>
+      <div class="col">
+        <span class="mono" style="color:var(--muted)">What Blackboat teaches (from the Academy pages)</span>
+        <div class="course">
+          <h4><a href="https://www.blackboat.com/academy/ai-summer-school" target="_blank" rel="noopener">AI Summer School</a>: from prompts to your own workflows</h4>
+          <p class="facts">4 weeks online · 25 Jan to 19 Feb 2027 · €3,750 + VAT · three 90-min live sessions plus two Q&amp;As a week (6.5 h live + ≥6 h own work) · fictional practice cases with briefings and sample data</p>
+          <ol>
+            <li><strong>Foundation:</strong> the GenAI triangle, mapping the tool landscape, first task chains across several tools.</li>
+            <li><strong>LLM mastery:</strong> prompt templates that work reproducibly; Deep Research as a 3-step method; AI as a sparring partner.</li>
+            <li><strong>Automation &amp; vibe coding:</strong> moving from copy-paste to a pipeline (n8n, Lovable, Claude Code, Codex); deciding what's worth automating.</li>
+            <li><strong>Agent systems:</strong> when you need an agent and when a workflow is enough; code-assisted prototyping with Claude Code; being honest about limits.</li>
+          </ol>
+          <p class="facts">One participant describes the steps as: chat with the triangle, then work chats, custom GPTs, workflows, agents and finally your own app.</p>
+        </div>
+        <div class="course">
+          <h4><a href="https://www.blackboat.com/academy/12-week-ai-excellence" target="_blank" rel="noopener">12 Week AI Excellence Program</a>: your own use case</h4>
+          <p class="facts">Hybrid, by application, price on request ("significant investment") · 6–8 h/week · for people who already use AI</p>
+          <ol>
+            <li>Weeks 1–2: preparation with 1:1 sparring to sharpen your project.</li>
+            <li>Week 3: 2-day "AI Basecamp" in Hamburg with your squad.</li>
+            <li>Weeks 4–11: remote squad calls, expert talks and Q&amp;As; a personal "Blackboat Buddy" coaches your use case.</li>
+            <li>Week 12: closing day. The goal is to go "from tool tourist to AI application master".</li>
+          </ol>
+        </div>
+        <div class="course">
+          <h4>AI Officer training</h4>
+          <p class="facts">2 days with certification, covering technology, law and strategy. Blackboat says it has trained 200+ AI officers. I didn't find a detailed module list.</p>
+        </div>
+        <p class="facts" style="font-size:14px;color:var(--muted)">Free alternative: his videos below cover most of the Summer School's frameworks. If you have a real FP&amp;A use case and your employer pays, the 12-week program is the most hands-on option.</p>
+      </div>
+    </article>
+
+    <div id="vgroups" style="display:grid;gap:36px"></div>
+  </section>
+
+  <section id="s-primer" aria-labelledby="primer-h">
     <div class="sec-head">
       <span class="mono" style="color:var(--accent)">AI fundamentals</span>
       <h2 id="primer-h">Six ideas that explain most AI behaviour</h2>
@@ -163,7 +402,7 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
     <div class="primer" id="primer"></div>
   </section>
 
-  <section aria-labelledby="ladder-h">
+  <section id="s-ladder" aria-labelledby="ladder-h">
     <div class="sec-head">
       <span class="mono" style="color:var(--accent)">Practice ladder</span>
       <h2 id="ladder-h">Eight exercises, from prompt to agent</h2>
@@ -173,9 +412,9 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
     <div class="ladder" id="ladder"></div>
   </section>
 
-  <section aria-labelledby="lib-h" style="display:grid;gap:18px">
+  <section id="s-lib" class="beginner" aria-labelledby="lib-h" style="display:grid;gap:18px">
     <div class="sec-head">
-      <span class="mono" style="color:var(--accent)">The library</span>
+      <span class="mono" style="color:var(--accent)">Beginner foundations · The library</span>
       <h2 id="lib-h">All resources</h2>
       <p>Every entry has the eight fields you asked for. Tick "done" to track what you have worked through. The ticks are saved in this browser only.</p>
     </div>
@@ -208,12 +447,76 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
 
 <script>
 const AREAS = {
+  practical:"Practical setups & creators",
   genai:"Generative AI fundamentals & limits", prompt:"Prompt engineering for finance", copilot:"Copilot CLI, agents, MCP & safe automation",
-  excel:"Excel: formulas, Power Query, modelling", sql:"SQL for finance analysts", python:"Python for finance",
-  pbi:"Power BI & data modelling", fpa:"FP&A practice", model:"Modelling standards & model risk",
+  excel:"Excel: formulas, Power Query, modelling", python:"Python for finance",
+  fpa:"FP&A practice", model:"Modelling standards & model risk",
   dq:"Data quality, controls & auditability", gov:"AI governance, privacy & responsible AI",
-  comm:"Business partnering & storytelling", future:"Future FP&A & decision support"
+  comm:"Business partnering & storytelling", future:"Future FP&A & decision support",
+  sql:"SQL for finance analysts", pbi:"Power BI & data modelling"
 };
+const VGROUPS = [
+ ["setup","Set up your AI workbench","Install, first session, choose your tools"],
+ ["structure","Structure projects & context","CLAUDE.md / instructions, memory, skills"],
+ ["harness","Agents & the harness","Custom agents, subagents, MCP, how pros work"],
+ ["safety","Permissions & safety","What the agent may touch, and how to enforce it"],
+ ["finance","Finance & FP&A in practice","Excel, Python, dashboards, commentary"]
+];
+// Practical videos/guides: g group, by creator, n title, u link, len, lang, d date, learn, tr try-this
+const PV = [
+ {id:"v-cm-ult",g:"setup",by:"Christoph Magnussen",n:"The ULTIMATE Claude Code Tutorial 2026 | Everything you need to know in 35 minutes",u:"https://www.youtube.com/watch?v=vLwfguLz_qQ",len:"37 min",lang:"DE",d:"Jan 2026",
+  learn:"Install → first launch → a first small project → where the files live → security (23:06) → project work with folders, PDFs and research instead of copy-paste in the browser.",tr:"Create a folder 'fpa-workbench' with sub-folders inputs/, context/ and outputs/ and run your first session there with anonymised files."},
+ {id:"v-cm-which",g:"setup",by:"Christoph Magnussen",n:"Which AI in 2026? A guide to chatbots, agents and apps",u:"https://www.youtube.com/watch?v=zNuynCOm5Mc",len:"35 min",lang:"DE",d:"Jul 2026",
+  learn:"His map of the tool landscape: ChatGPT, Claude, Gemini, Copilot, Claude Code, Cowork, Codex, Cursor, Perplexity, NotebookLM, and which one he uses for what.",tr:"Write your own one-page tool map: what each tool may see (company data or not) and which tasks it gets."},
+ {id:"v-cm-copilot",g:"setup",by:"Christoph Magnussen",n:"The new COPILOT: Chat, Cowork & Code explained",u:"https://www.youtube.com/watch?v=CJMxaZu560I",len:"≈27 min",lang:"DE",d:"Nov 2026",
+  learn:"The new Microsoft 365 Copilot app: Copilot Chat vs Copilot Cowork vs Copilot Code, plus plugins and skills. Relevant if your company runs on Microsoft 365.",tr:"Check which Copilot tier your company licence includes and what Cowork may access in your tenant."},
+ {id:"v-gh-start",g:"setup",by:"Microsoft Developer / GitHub",n:"Getting started with the GitHub Copilot CLI, custom agents, MCP servers, and more",u:"https://www.youtube.com/watch?v=GeH0PWdl_Hc",len:"≈4 min",lang:"EN",d:"Feb 2026",
+  learn:"A quick tour of the tool you already have: install, /agents, MCP servers, skills, plan mode, reviewing before you push.",tr:"Run /agents and /mcp in your own setup and write down what's already configured."},
+ {id:"v-cm-day",g:"setup",by:"Christoph Magnussen",n:"My workday with AI 2026: ChatGPT, Claude & Co.",u:"https://www.youtube.com/watch?v=4m6qbh_aVY0",len:"≈29 min",lang:"DE",d:"Jul 2026",
+  learn:"A real day: which tasks start in an app and then run in the background for hours with Codex, Claude Code, ChatGPT Work and Claude Design.",tr:"List your recurring month-end tasks and mark which could run in the background while you're in meetings."},
+
+ {id:"v-cm-basics",g:"structure",by:"Christoph Magnussen",n:"Using AI agents correctly: the BASICS you need to know",u:"https://www.youtube.com/watch?v=GgYBe6I4aHQ",len:"23 min",lang:"DE",d:"Aug 2026",
+  learn:"Chapters: working locally → memory & agent MD files (CLAUDE.md / AGENTS.md) → skills → MCP → plugins → hooks & sandbox. It's the best single explanation of how a harness is built.",tr:"Write a 20-line AGENTS.md for your FP&A folder: who you are, the reporting calendar, materiality thresholds, naming rules, and what must never leave the folder."},
+ {id:"v-cm-5steps",g:"structure",by:"Christoph Magnussen",n:"5 Schritte: So erledigt Claude Code jede Aufgabe für dich",u:"https://www.youtube.com/watch?v=3Hx6IYKbgic",len:"—",lang:"DE",d:"Nov 2026",
+  learn:"His five-step method for handing an agent a task end to end: brief it, steer it while it works, check the result and take over the finished output.",tr:"Run one full task with it, e.g. 'build the variance bridge for cost centre X from these two exports'."},
+ {id:"v-ji-skills",g:"structure",by:"Julian Ivanov (KI-Automatisierung)",n:"Anthropic's engineers aren't building AI agents anymore (here's what they do instead)",u:"https://www.youtube.com/watch?v=_PW0U0V4FF8",len:"—",lang:"DE",d:"Nov 2026",
+  learn:"One good agent with the right context instead of an 'agent team'. Shows how to split knowledge across context files and skills, and which skills are worth having. Based on Anthropic's 'Don't build agents, build skills' talk.",tr:"Turn your most repeated task (e.g. monthly commentary) into one skill file instead of a new agent."},
+ {id:"v-an-bp",g:"structure",by:"Anthropic",n:"Best practices for Claude Code",u:"https://www.anthropic.com/engineering/claude-code-best-practices",len:"≈30 min read",lang:"EN",d:"",
+  learn:"What belongs in CLAUDE.md (only what the agent can't find itself) and what has to be enforced by the harness, such as hooks and deny rules. Most of the ideas also apply to Copilot CLI instructions.",tr:"Sort your rules into 'preference' (instructions file) and 'must never happen' (deny rule or hook)."},
+ {id:"v-an-ctx",g:"structure",by:"Anthropic",n:"Effective context engineering for AI agents",u:"https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",len:"≈25 min read",lang:"EN",d:"",
+  learn:"Why agents fail on context, not intelligence: just-in-time retrieval, notes files (NOTES.md) for long tasks, and keeping context small.",tr:"Give your next long task a NOTES.md the agent updates as it goes. It doubles as an audit trail."},
+
+ {id:"v-gh-ep6",g:"harness",by:"GitHub (Copilot CLI for beginners, ep. 6)",n:"How to use agents, skills, and instructions in Copilot CLI",u:"https://www.youtube.com/watch?v=-yKALFS5ewY",len:"short",lang:"EN",d:"2026",
+  learn:"When to use instructions, skills or custom agents, all defined as markdown files. Includes generating project instructions and running a specialist agent (here an accessibility reviewer).",tr:"Copy the pattern: make a 'model-reviewer' agent instead of an accessibility reviewer."},
+ {id:"v-nn-agents",g:"harness",by:"Net Ninja",n:"Copilot CLI Tutorial #9: Custom Agents",u:"https://www.youtube.com/watch?v=qunjUnH7W6U",len:"short",lang:"EN",d:"Jun 2026",
+  learn:"Step by step: project-level (.github) vs user-level (~/.copilot) agents, generating an agent with Copilot's help, and the built-in code-review, research and rubber-duck agents.",tr:"Create a user-level 'rubber duck' agent that challenges your forecast assumptions."},
+ {id:"v-nn-skills",g:"harness",by:"Net Ninja",n:"Copilot CLI Tutorial #7: Skills",u:"https://www.youtube.com/watch?v=XEJDFeOYQXY",len:"short",lang:"EN",d:"Jun 2026",
+  learn:"Skills as repeatable tasks with your own preferences. The same standard works in Claude Code, Codex and Copilot.",tr:"Write a 'month-end-commentary' skill with your structure, tone and materiality rule."},
+ {id:"v-cm-deep",g:"harness",by:"Christoph Magnussen",n:"KI-Deepdive (August 2026), live recording",u:"https://www.youtube.com/watch?v=8hBXDntBQaQ",len:"livestream, long",lang:"DE",d:"Aug 2026",
+  learn:"The 5C framework, separating logic, context, data and artifacts, why the harness matters as much as the model, and identities, keys and hooks for agents in teams (Finance, Ops, Admin).",tr:"Draw your own four-layer setup (logic / context / data / artifacts) on one page before you build anything."},
+ {id:"v-ak-use",g:"harness",by:"Andrej Karpathy",n:"How I use LLMs",u:"https://www.youtube.com/watch?v=EWvNQjAaOHw",len:"≈2 h",lang:"EN",d:"Feb 2025",
+  learn:"A practical follow-up to his 'Deep Dive' video: thinking models, tools, file uploads and choosing models, from someone who built them.",tr:"Pick the model per task deliberately (thinking model for analysis, fast model for drafting)."},
+
+ {id:"v-nn-cmds",g:"safety",by:"Net Ninja",n:"Copilot CLI Tutorial #2: Commands",u:"https://www.youtube.com/watch?v=zm0y09SS6l4",len:"short",lang:"EN",d:"May 2026",
+  learn:"The slash commands, including /allow-all (/yolo), and why you should be careful with it.",tr:"Never use /yolo in a folder that contains real finance data."},
+ {id:"v-cm-sec",g:"safety",by:"Christoph Magnussen",n:"Ultimate Claude Code Tutorial: Security chapter (23:06)",u:"https://www.youtube.com/watch?v=vLwfguLz_qQ&t=1386s",len:"5 min",lang:"DE",d:"Jan 2026",
+  learn:"What a local agent can read, change and run on your machine, and how to limit it.",tr:"Combine it with GitHub's 'Allowing tools' doc (in the library) and set up a deny list."},
+
+ {id:"v-mt-py",g:"finance",by:"Christian Martinez (AI for Finance)",n:"Claude + Python for Finance and FP&A",u:"https://www.youtube.com/watch?v=eTLclOv8s2s",len:"17 min",lang:"EN",d:"May 2026",
+  learn:"His SNAKE prompting framework, then revenue charts, monthly consolidation automation, cost heatmaps, a forecasting workflow, and fixing Python errors with Claude. He stresses repeatable workflows over one-off prompts.",tr:"Rebuild his consolidation example with two of your own (anonymised) monthly exports."},
+ {id:"v-mt-100",g:"finance",by:"Christian Martinez (AI for Finance)",n:"100 Ways to Use Claude AI for FP&A & Finance: full guide + free prompts",u:"https://www.youtube.com/watch?v=NVHzrdjstFo",len:"18 min",lang:"EN",d:"Mar 2026",
+  learn:"A catalogue of 100 FP&A use cases (Monte Carlo, cohort analysis, variance commentary, scenarios, headcount planning) with prompts, and which model and tool to use for each.",tr:"Pick 3 use cases that match your next month-end and test them on last month's data."},
+ {id:"v-mt-excel",g:"finance",by:"Christian Martinez (AI for Finance)",n:"How to use Claude in Excel and PowerPoint for Finance and FP&A",u:"https://www.youtube.com/watch?v=F-RGSqiNClA",len:"—",lang:"EN",d:"Mar 2026",
+  learn:"Setting up the Claude add-ins in Excel and PowerPoint, creating vendor-spend and CapEx slides directly from Excel data, and KPI-card prompts.",tr:"Generate one slide of your monthly pack this way and compare the time against doing it by hand."},
+ {id:"v-mt-clean",g:"finance",by:"Christian Martinez (AI for Finance)",n:"How CFOs are cleaning messy Excel data with AI: 3 methods",u:"https://www.youtube.com/watch?v=H_KkflkaOps",len:"—",lang:"EN",d:"Mar 2026",
+  learn:"Three ways to clean the same dirty dataset: ad hoc with Claude, with an artifact, and with Python (also works with ChatGPT, Gemini and Copilot), plus Python in Excel.",tr:"Use method 3 (Python) for anything you'll repeat, because it can be audited."},
+ {id:"v-mt-dash",g:"finance",by:"Christian Martinez (AI for Finance)",n:"Build AI-powered dashboards for FP&A in less than 10 minutes",u:"https://www.youtube.com/watch?v=V_Li8s3Lp5Y",len:"≈9 min",lang:"EN",d:"Mar 2026",
+  learn:"Four prompts: clean the data → build the dashboard → improve the UI → make it AI-powered.",tr:"Do it on a synthetic P&L first, then on a real export in an approved tool."},
+ {id:"v-lg-cop",g:"finance",by:"Leila Gharani",n:"How to Use Copilot in Excel (real examples)",u:"https://www.youtube.com/watch?v=YOeW8UIWJRQ",len:"≈15 min",lang:"EN",d:"Nov 2024",
+  learn:"Summaries, insights, formula columns, lookups and conditional formatting with Copilot in Excel.",tr:"Since April 2026 this runs through Copilot Chat / Agent Mode. The prompts still work."},
+ {id:"v-ms-agent",g:"finance",by:"Microsoft employee (personal channel)",n:"How to Use Agent Mode in Excel (step-by-step tutorial)",u:"https://www.youtube.com/watch?v=mYOCyFrkGdQ",len:"short",lang:"EN",d:"2026",
+  learn:"Agent Mode in Excel: talk to the sheet to build dashboards and make multi-step edits. Agent Mode reached all M365 business licences in spring 2026.",tr:"Ask Agent Mode to build a variance table, then check every formula it wrote."}
+];
 // f: format, l: level, c: checked (true) or not re-checked (false), free: true/false, eu: EU/Nordic relevance
 const R = [
 // GenAI fundamentals
@@ -357,17 +660,21 @@ const R = [
  w:"Teaches data-analytic thinking: when a prediction is useful, how to judge a model, and expected-value framing. These ideas sit under every predictive analytics pitch.",s:"Judging predictive models and their business value",wh:"Before buying or building a predictive forecasting tool."}
 ];
 
+// Practical videos also appear in the library
+PV.forEach(v=>R.unshift({id:v.id,a:"practical",n:`${v.by}: ${v.n}`,u:v.u,f:/anthropic\.com/.test(v.u)?"Documentation":"Video",l:v.g==="harness"||v.g==="safety"?"Intermediate":"Beginner",
+  t:v.len,free:true,c:true,eu:v.lang==="DE",w:v.learn,s:VGROUPS.find(g=>g[0]===v.g)[1],wh:v.tr}));
+
 const START = [
  ["gaie","Learn what generative AI is good and bad at, in business terms."],
- ["karp","Understand why models hallucinate and why they're weak at arithmetic."],
+ ["v-cm-basics","See how an agent setup is built: memory files, skills, MCP, hooks, sandbox."],
  ["anpo","Learn the prompt structure you'll reuse in every finance task."],
- ["aiac","Know the rules you already work under in the EU."],
  ["ghcb","Get fluent in the tool you already have."],
+ ["v-gh-ep6","Package your FP&A routines as instructions, skills and agents in Copilot CLI."],
  ["ghat","Learn least-privilege permissions before you automate real files."],
- ["atbs","Script Excel files: the basis of most finance automation."],
+ ["v-mt-py","See a finance practitioner automate consolidation and forecasting with Python."],
+ ["aiac","Know the rules you already work under in the EU."],
  ["icfm","Use a professional standard to judge any model, human-built or AI-built."],
- ["swd","Make the output land with executives."],
- ["ffin","Stay current. The field changes monthly."]
+ ["swd","Make the output land with executives."]
 ];
 
 const PRIMER = [
@@ -405,6 +712,135 @@ const saveDone = () => { try{ localStorage.setItem("fpaShelfDone", JSON.stringif
 document.getElementById("path").innerHTML = START.map(([id,why],i)=>{
   const r = byId[id];
   return `<li><span class="n">${i+1}</span><h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.n)}</a></h3><p>${esc(why)}</p><div class="meta mono"><span>${r.f}</span><span>·</span><span>${r.t}</span><span>·</span><span>${r.free?"Free":"Paid"}</span></div></li>`;
+}).join("");
+
+// Glossary
+const GLOSS = [
+ ["LLM (large language model)","The generative model itself: a huge network trained to predict the next token. GPT, Claude, Gemini and Llama are all LLMs."],
+ ["Token","The unit models read and bill in, roughly ¾ of a word. Limits, prices and context windows are counted in tokens."],
+ ["Context window","How much text the model can see at once: your prompt, files, history and tool results. Anything outside it doesn't exist for the model."],
+ ["System prompt","Hidden instructions the harness gives the model before your message. It's one reason the same model behaves differently in different products."],
+ ["Context engineering","Deciding what goes into the context window, when and how: instructions, files, examples, retrieved data. It's the successor to 'prompt engineering' for agents."],
+ ["Memory / instructions file","CLAUDE.md, AGENTS.md or .github/copilot-instructions.md: a markdown file the harness loads at the start of every session. It's your standing briefing."],
+ ["Skill","A packaged procedure (markdown instructions plus optional scripts) the agent loads only when the task needs it. It's an open standard used by Claude Code, Codex and Copilot."],
+ ["Tool use / function calling","The model asks the harness to run something (read a file, run Python, query a database) and gets the result back. This is how arithmetic becomes reliable."],
+ ["MCP (Model Context Protocol)","An open standard for connecting agents to tools and data (ERP, CRM, files). One connector works in any MCP-capable harness. It's now under the Linux Foundation."],
+ ["Hooks","Scripts the harness runs automatically at fixed points (before a tool runs, after an edit, at the end). Unlike instructions, they're deterministic: they always run."],
+ ["Permissions / sandbox","Rules for what the agent may read, change, run or reach on the network. Deny rules beat allow rules. A sandbox fences the agent off from the rest of the machine."],
+ ["Subagent","A helper agent with its own fresh context, started by the main agent for a sub-task (research, review). It keeps the main context clean."],
+ ["RAG (retrieval-augmented generation)","Search your documents first, then put the relevant passages into the context so the answer is grounded and citable."],
+ ["Fine-tuning","Further training a model on your examples. It's rarely needed for finance work, because good context and skills usually get you there more cheaply."],
+ ["Hallucination / confabulation","Fluent, confident output that's false. It's a property of next-token prediction, which is why grounding, tools and checks matter."],
+ ["Jagged frontier","Mollick's term: AI is superhuman at some tasks and fails at nearby tasks that look just as easy. You find the edge only by testing on your own work."],
+ ["Evals","A fixed set of test cases with known good answers, re-run whenever the prompt, model or skill changes. It's your quality control for AI."],
+ ["Human-in-the-loop","Designed checkpoints where a person approves, corrects or decides, for example before money moves or numbers are published."]
+];
+document.getElementById("gloss").innerHTML = GLOSS.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("");
+
+// Essays
+const EGROUPS = [["org","Organizing work around AI"],["manage","Managing agents: delegation, autonomy, judgment"],["know","Your knowledge is the asset"],["data","What's actually happening: data"]];
+const ESS = [
+ {g:"org",src:"Ethan Mollick · One Useful Thing",n:"The Organizational AI Gap",u:"https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+  i:"Models lack the insider knowledge of how an organization actually works. Mollick's 'twilight factory' has agents doing the work but reaching out to people for approvals, missing expertise, or because someone ought to know. Skill libraries need a Crowd to write them, a Lab to test and maintain them, and Leadership to decide what they're for.",
+  f:"Your inside knowledge (who owns which number, what gets escalated) is exactly what the agent lacks. Writing it down is strategic work."},
+ {g:"org",src:"Ethan Mollick · One Useful Thing",n:"Making AI Work: Leadership, Lab, and Crowd",u:"https://www.oneusefulthing.org/p/making-ai-work-leadership-lab-and",
+  i:"Individual productivity gains don't show up in company results by themselves. You need Leadership (vision and incentives, so people stop hiding their AI use), a Lab (turns good prompts into tools and benchmarks AI on real tasks), and the Crowd (everyone experimenting).",
+  f:"Finance has measurable outputs and repeatable cycles, which makes it a natural Lab for the whole company."},
+ {g:"org",src:"Microsoft · Work Trend Index 2025",n:"2025: The Year the Frontier Firm Is Born",u:"https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born",
+  i:"Survey of 31,000 workers in 31 countries. 'Frontier Firms' run on intelligence on tap and human–agent teams, and every employee becomes an 'agent boss' who builds, delegates to and manages agents. The ratio of humans to agents per process becomes a design question.",
+  f:"ROI analysts and AI strategists in finance appear among the new roles leaders plan to hire. Someone has to measure what agents deliver.",note:"Vendor research: Microsoft sells the tools it describes."},
+ {g:"org",src:"Shopify · CEO memo (Apr 2025), summary",n:"'Reflexive AI usage is now a baseline expectation'",u:"https://www.metaview.ai/resources/blog/ai-baseline-shopify-memo-hiring-process",
+  i:"Tobi Lütke's memo: AI use is expected of everyone, teams must show why AI can't do a job before asking for headcount, and AI use enters performance reviews.",
+  f:"If this spreads, 'why not AI?' becomes part of the budget process, and FP&A will be asked to judge the answers.",note:"Linked page is a summary; the memo itself was posted by Lütke on X."},
+ {g:"org",src:"MIT Technology Review",n:"Rethinking organizational design in the age of agentic AI",u:"https://www.technologyreview.com/2026/05/26/1137584/rethinking-organizational-design-in-the-age-of-agentic-ai",
+  i:"Most firms layer agents onto a human operating model, which PwC's Prasun Shah calls 'sticky tape on an operating model that is breaking'. Agents add value as connective tissue across systems, so the work itself has to be rewired.",
+  f:"Automating today's forecast steps one by one is the sticky-tape version. Ask what the process would look like if designed for agents from scratch."},
+ {g:"org",src:"MIT Sloan Management Review · Summer 2026",n:"Create Generative AI Value at Scale",u:"https://sloanreview.mit.edu/article/create-generative-ai-value-at-scale",
+  i:"Companies that scale AI build an 'AI spine': a flexible core that connects users and domain experts across units to start, improve and drop use cases, instead of a classic hub-and-spoke.",
+  f:"Good model for how a finance AI community of practice could plug into a central team."},
+ {g:"org",src:"MIT Sloan Management Review · Fall 2026",n:"Building on AI's Unfinished Foundation",u:"https://sloanreview.mit.edu/article/building-on-ais-unfinished-foundation",
+  i:"The architecture around AI hasn't settled yet. The most valuable use right now is becoming an organization that understands its own workings: where knowledge sits, how decisions get made, where the bottlenecks are. Winners may look like 'knowledge factories'.",
+  f:"FP&A already maps how money and decisions flow. That map is the asset this article says to build."},
+ {g:"org",src:"HBR · Working Knowledge, Nov 2026",n:"Gen AI Is Giving Superstar Companies an Even Bigger Edge",u:"https://hbr.org/2026/11/gen-ai-is-giving-superstar-companies-an-even-bigger-edge",
+  i:"Contrary to the democratization hope, markets reward incumbents with AI-exposed workforces, deep data talent and operational know-how.",
+  f:"Data quality and process know-how are competitive assets. That's a strong argument for investing in finance data foundations."},
+
+ {g:"manage",src:"Ethan Mollick · One Useful Thing",n:"Management as AI Superpower",u:"https://www.oneusefulthing.org/p/management-as-ai-superpower",
+  i:"Whether to delegate to AI depends on three variables: how long the task takes you, the chance the AI succeeds, and the time to brief, wait and check. Good delegation spells out the goal and why, the limits, what 'done' looks like, the outputs, the interim checkpoints and the self-checks.",
+  f:"This is how you brief a junior analyst. Your management skill is your AI skill, so write delegation briefs, not prompts."},
+ {g:"manage",src:"Ethan Mollick · One Useful Thing",n:"Agency and Agents",u:"https://www.oneusefulthing.org/p/agency-and-agents",
+  i:"Agents should bring in humans in at least four situations, starting with approval: no spending money, contacting outsiders or accessing sensitive material without authorization. Proposes a 'facilitator agent' whose job is deciding when to involve people.",
+  f:"Map your approval limits and segregation of duties onto agents before you deploy them."},
+ {g:"manage",src:"Ethan Mollick · One Useful Thing",n:"The Bitter Lesson versus The Garbage Can",u:"https://www.oneusefulthing.org/p/the-bitter-lesson-versus-the-garbage",
+  i:"Organizations are messy 'garbage cans' of processes. Should you map the process before automating, or just define the outcome and let capable agents find the path? We're about to find out.",
+  f:"Before spending months documenting the planning process, test outcome-first on one deliverable. Keep the process mapping for anything that touches controls."},
+ {g:"manage",src:"MIT Sloan Management Review · Fall 2026",n:"Stop Prompting AI. Start Directing It",u:"https://sloanreview.mit.edu/article/stop-prompting-ai-start-directing-it",
+  i:"Conversation speeds up familiar work. 'Directing' agents means defining their context (what they can access), capabilities (what they can do) and orientation (what they pay attention to), and running several with different orientations on the same data.",
+  f:"Run three agents on the same variance data, with a cost lens, a revenue lens and a risk lens, and compare what each one surfaces."},
+ {g:"manage",src:"MIT Sloan Management Review",n:"Calibrate AI Use to the Decision at Hand",u:"https://sloanreview.mit.edu/article/calibrate-ai-use-to-the-decision-at-hand",
+  i:"Narrow decisions can lean on analytical AI, with generative AI accelerating around it. Wide decisions need AI as an amplifier of perspective with checkpoints and traceability. Don't mistake fluency for understanding.",
+  f:"Use it for the 'AI in the forecast vs AI in the strategy discussion' debate with your CFO."},
+ {g:"manage",src:"HBR IdeaCast · Oct 2026 (with Ethan Mollick)",n:"How AI Is Changing Strategy",u:"https://hbr.org/podcast/2026/10/how-ai-is-changing-strategy-rethinking-what-your-business-is-designed-to-do",
+  i:"In one year AI went from about 30–45 minutes of work per instruction to 16+ hours with a good chance of success. You no longer work next to it; you assign it tasks. Gains disappear if processes and incentives don't change.",
+  f:"Plan for what AI will do next year, not what it did last year. The same applies to your system roadmap."},
+ {g:"manage",src:"Andrej Karpathy · YC AI Startup School",n:"Software Is Changing (Again)",u:"https://www.youtube.com/watch?v=LCEmiRjPEtQ",
+  i:"Software 1.0 is code, 2.0 is trained networks, and 3.0 is prompts in English that program LLMs. The opportunity is 'partial autonomy' apps with an autonomy slider, where humans verify quickly.",
+  f:"Good mental model for deciding which parts of a finance process stay as code or rules (1.0), which use ML (2.0), and which use LLMs (3.0)."},
+
+ {g:"know",src:"Ethan Mollick · One Useful Thing",n:"The Overhang",u:"https://www.oneusefulthing.org/p/the-overhang",
+  i:"Don't compete with AI on outputs. Four human advantages last: deep knowledge, wide knowledge, taste and agency, meaning the willingness to explore the jagged frontier before anyone tells you what's possible.",
+  f:"Deep FP&A knowledge plus breadth across the business, judgment on what's material, and the habit of testing first is a clear career strategy."},
+ {g:"know",src:"MIT Sloan Management Review",n:"How to Reap Compound Benefits From Generative AI",u:"https://sloanreview.mit.edu/article/how-to-reap-compound-benefits-from-generative-ai",
+  i:"Companies with systematic human–AI feedback loops are 6× more likely to see substantial financial benefits. After each significant AI interaction ask: what worked, what failed, what was interestingly wrong?",
+  f:"This is the evidence behind the learning-log habit above."},
+ {g:"know",src:"MIT Technology Review Insights",n:"Connecting AI agents to enterprise knowledge",u:"https://www.technologyreview.com/2026/10/05/1145580/connecting-ai-agents-to-enterprise-knowledge",
+  i:"Survey of 300 executives: only about 34% of agentic projects reach production. Missing knowledge and context (semantic, episodic, procedural) is a key reason, along with legacy data and security.",
+  f:"Procedural knowledge ('how we do the forecast') is what agents lack most, and FP&A holds a lot of it.",note:"Sponsored research report; partly paywalled."},
+ {g:"know",src:"MIT Technology Review Insights",n:"Scaling AI agents with trustworthy data",u:"https://www.technologyreview.com/2026/08/12/1141032/scaling-ai-agents-with-trustworthy-data",
+  i:"On average AI can access only about 45% of company data, and 30% or less at 'data laggards'. 'Data leaders' give it more than 70% and get much more out of agents.",
+  f:"Ask what share of finance data an approved agent could actually reach today. That's a concrete KPI for your AI readiness.",note:"Sponsored research report."},
+ {g:"know",src:"HBR · Jul 2026",n:"Research: AI Is Changing What Employers Want from New Hires",u:"https://hbr.org/2026/07/research-ai-is-changing-what-employers-want-from-new-hires",
+  i:"Generative AI raises the bar for expertise rather than replacing it. Employers want people who can judge AI output.",
+  f:"Relevant for hiring and developing your analysts: who checks the agent's work in five years?"},
+
+ {g:"data",src:"Anthropic · Economic Index",n:"Economic Index: new building blocks for AI use",u:"https://www.anthropic.com/research/economic-index-primitives",
+  i:"Tracks real AI use by task using five 'primitives': task complexity, skill level, purpose, AI autonomy and success. Success rates fall as tasks get more complex. Augmentation still outweighs full automation.",
+  f:"Task-level data you can line up against your own team's task list for a grounded business case.",note:"Covers only Claude usage, one vendor's traffic."},
+ {g:"data",src:"HBR · Jun 2026",n:"How People Are Really Using AI in 2026",u:"https://hbr.org/2026/06/how-people-are-really-using-ai-in-2026",
+  i:"Third edition of Marc Zao-Sanders' study: the range of uses keeps widening, with vibe coding and agentic workflows taking off.",
+  f:"Useful for spotting use cases your team hasn't tried yet."},
+ {g:"data",src:"Exponential View · Azeem Azhar",n:"Look up, the curve turned",u:"https://www.exponentialview.co/p/ev-601",
+  i:"Azhar on enterprise adoption: in a room of 250 IT executives, about 95% now report meaningful AI results, up from about 25% a year earlier. Top adopters put people in charge of agents and sort out the content AI draws on.",
+  f:"The 'pilot purgatory' story is ending at leading firms. Watch your peers, not last year's surveys."}
+];
+document.getElementById("egroups").innerHTML = EGROUPS.map(([k,h])=>`<div class="egroup"><h3>${esc(h)}</h3><div class="essays">${ESS.filter(e=>e.g===k).map(e=>`<article class="essay">
+  <span class="src">${esc(e.src)}</span><h4><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.n)}</a></h4><p>${esc(e.i)}</p><p class="fpa"><b>For FP&amp;A</b>${esc(e.f)}</p>${e.note?`<p class="note">${esc(e.note)}</p>`:""}</article>`).join("")}</div></div>`).join("");
+
+// Blogs & newsletters
+const FOLLOW = [
+ ["One Useful Thing (Ethan Mollick)","https://www.oneusefulthing.org/","AI and organizations, written by a Wharton professor. The one you already found."],
+ ["Simon Willison's Weblog","https://simonwillison.net/","Daily, hands-on and sceptical notes on LLMs and agents. Start with his Agentic Engineering Patterns guide."],
+ ["Agentic Engineering Patterns (Willison)","https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work","How coding agents work: system prompts, subagents, Git, testing. Explains the harness from the inside."],
+ ["Benedict Evans","https://www.ben-evans.com/","Weekly tech-strategy newsletter plus a twice-yearly deck ('AI eats the world', 'AI Questions')."],
+ ["Exponential View (Azeem Azhar)","https://www.exponentialview.co/","Weekly on the AI economy and adoption, with data. Part free, part paid."],
+ ["Import AI (Jack Clark)","https://jack-clark.net/","Weekly research digest from Anthropic's co-founder, with occasional essays ('My agents are working. Are yours?')."],
+ ["MIT Sloan Management Review: AI","https://sloanreview.mit.edu/","Research-based management articles. Several in the cards above."],
+ ["MIT Technology Review","https://www.technologyreview.com/","News and Insights reports on enterprise AI (some are sponsored)."],
+ ["Blackboat newsletter (Magnussen)","https://www.blackboat.com/newsletter","Monthly, in German: cases, tools and three curated reads."],
+ ["Christian Martinez: AI for Finance","https://www.youtube.com/@christianmartinezAIforFinance/videos","The most practical FP&A-specific AI channel: prompts, datasets, Claude and Python."]
+];
+document.getElementById("follow").innerHTML = FOLLOW.map(([n,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><span>${esc(d)}</span></li>`).join("");
+
+// Level switch
+const wrapEl = document.querySelector(".wrap");
+function setLevel(l){ wrapEl.classList.toggle("lvl-adv", l==="adv"); setPressed("lvAdv",l==="adv"); setPressed("lvBeg",l!=="adv"); try{localStorage.setItem("fpaShelfLevel",l)}catch(e){} }
+
+// Watch & build
+document.getElementById("vgroups").innerHTML = VGROUPS.map(([k,h,sub])=>{
+  const vs = PV.filter(v=>v.g===k);
+  return `<div class="vgroup"><h3>${esc(h)} <span>${esc(sub)}</span></h3><ul class="vlist">${vs.map(v=>`<li>
+    <div class="vmeta mono"><strong>${esc(v.by)}</strong><span>${esc(v.len)}${v.d?` · ${esc(v.d)}`:""}</span><span class="lang">${v.lang==="DE"?"Deutsch":"English"}</span></div>
+    <div class="vbody"><a class="t" href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.n)}</a><p>${esc(v.learn)}</p><p class="try"><b>Try this after</b> ${esc(v.tr)}</p></div></li>`).join("")}</ul></div>`;
 }).join("");
 
 // Primer
@@ -471,6 +907,10 @@ document.getElementById("lib").addEventListener("click",e=>{
 });
 document.getElementById("lib").addEventListener("keydown",e=>{ const th=e.target.closest("th[data-k]"); if(th&&(e.key==="Enter"||e.key===" ")){e.preventDefault();th.click()} });
 setView(st.view);
+let lvl = "adv"; try{ lvl = localStorage.getItem("fpaShelfLevel")||"adv" }catch(e){}
+setLevel(lvl);
+document.getElementById("lvAdv").addEventListener("click",()=>setLevel("adv"));
+document.getElementById("lvBeg").addEventListener("click",()=>{setLevel("beg");document.getElementById("s-start").scrollIntoView({behavior:"smooth"})});
 </script>
 
 </body>
