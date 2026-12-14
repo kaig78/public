@@ -158,7 +158,7 @@ td.nm a{color:var(--ink)}
 .lang{font-family:var(--f-mono);font-size:11px;border:1px solid var(--rule);padding:1px 6px;border-radius:3px;width:max-content}
 
 /* Level switch + order */
-.wrap>header{order:0} #s-understand{order:1} #s-next{order:1} #s-primer{order:2} #s-think{order:3} #s-watch{order:4} #s-ladder{order:5} #s-start{order:6} #s-lib{order:7} .wrap>footer{order:8}
+.wrap>header{order:0} #s-understand{order:1} #s-next{order:1} #s-primer{order:2} #s-think{order:3} #s-watch{order:4} #s-courses{order:4} #s-ladder{order:5} #s-start{order:6} #s-lib{order:7} .wrap>footer{order:8}
 .lvl-adv .beginner{display:none!important}
 .levelbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .levelbar nav{display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -253,7 +253,7 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
       <span class="mono" style="color:var(--muted)">View</span>
       <button class="chip" id="lvAdv" aria-pressed="true">Advanced</button>
       <button class="chip" id="lvBeg" aria-pressed="false">+ Beginner foundations</button>
-      <nav aria-label="Sections"><a href="#s-next">Next steps</a><a href="#s-understand">Understand AI</a><a href="#s-think">Think ahead</a><a href="#s-watch">Watch &amp; build</a><a href="#s-ladder">Practice</a><a href="#s-start" class="beginner">Start here</a><a href="#s-lib" class="beginner">Library</a></nav>
+      <nav aria-label="Sections"><a href="#s-next">Next steps</a><a href="#s-understand">Understand AI</a><a href="#s-think">Think ahead</a><a href="#s-watch">Watch &amp; build</a><a href="#s-courses">Courses</a><a href="#s-ladder">Practice</a><a href="#s-start" class="beginner">Start here</a><a href="#s-lib" class="beginner">Library</a></nav>
     </div>
     <div class="legend">
       <span><span class="badge b-ok">checked</span> link and details confirmed in a web search on 1 Dec 2026</span>
@@ -424,6 +424,33 @@ footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--muted);font
     </article>
 
     <div id="vgroups" style="display:grid;gap:36px"></div>
+  </section>
+
+  <section id="s-courses" aria-labelledby="courses-h" style="display:grid;gap:32px">
+    <div class="sec-head">
+      <span class="mono" style="color:var(--accent)">Courses</span>
+      <h2 id="courses-h">Ten courses on AI for finance</h2>
+      <p>Sorted by goal: practical reporting, Python, strategy, daily work. Links, prices and dates checked on 14 December 2026; prices change often, so look again before you book.</p>
+    </div>
+    <div class="guard" style="background:var(--accent-soft)"><strong>Where to start.</strong> Quick and cheap: Microsoft's AI-Driven Financial Reporting, plus MIT's AI and Finance or HarvardX's prompt course. Long-term edge: add HarvardX Machine Learning and AI with Python. If an employer pays: Columbia for finance depth, Harvard Business School Online for strategy.</div>
+    <div class="egroup"><h3>Practical, for finance and reporting (edX)</h3><div class="essays">
+      <article class="essay"><span class="src">edX · Microsoft</span><h4><a href="https://www.edx.org/learn/generative-ai/microsoft-ai-driven-financial-reporting" target="_blank" rel="noopener">AI-Driven Financial Reporting</a></h4><span class="src">2 weeks, 5–10 h/week · Intermediate · in edX Plus ($59/month)</span><p>Pull data together from ERPs and spreadsheets, let AI draft variance comments, spot anomalies before the report goes out, forecast with time series, and keep an audit trail against invented numbers.</p><p class="fpa"><b>Good for</b>Closest to month-end reporting. Start here.</p></article>
+      <article class="essay"><span class="src">edX · Microsoft</span><h4><a href="https://www.edx.org/learn/generative-ai/microsoft-ai-for-finance-professionals" target="_blank" rel="noopener">AI for Finance Professionals</a></h4><span class="src">1 week, 5–10 h/week · Intermediate · on edX</span><p>Cash flow forecasting, payment anomalies, a no-code prediction model for receivables, governance and choosing AI vendors.</p><p class="fpa"><b>Good for</b>A broad overview, useful before talking to vendors or data teams.</p></article>
+      <article class="essay"><span class="src">edX · HarvardX</span><h4><a href="https://www.edx.org/learn/prompt-engineering/harvard-university-large-language-models-and-prompt-engineering-ai-fundamentals" target="_blank" rel="noopener">Large Language Models and Prompt Engineering: AI Fundamentals</a></h4><span class="src">About 2 hours · Introductory · certificate $99</span><p>How language models work, what they can&#x27;t do, and a framework for better prompts.</p><p class="fpa"><b>Good for</b>Short. Good as a first evening.</p></article>
+    </div></div>
+    <div class="egroup"><h3>Technical depth with Python (edX)</h3><div class="essays">
+      <article class="essay"><span class="src">edX · HarvardX</span><h4><a href="https://www.edx.org/learn/machine-learning/harvard-university-machine-learning-and-ai-with-python" target="_blank" rel="noopener">Machine Learning and AI with Python</a></h4><span class="src">6 weeks, 4–5 h/week · Intermediate · free to audit, certificate $299</span><p>Decision trees, random forests and how to judge a model. Needs some Python and statistics.</p><p class="fpa"><b>Good for</b>The middle way: enough to build and question a forecast model.</p></article>
+      <article class="essay"><span class="src">edX · HarvardX</span><h4><a href="https://www.edx.org/learn/artificial-intelligence/harvard-university-cs50-s-introduction-to-artificial-intelligence-with-python" target="_blank" rel="noopener">CS50’s Introduction to Artificial Intelligence with Python</a></h4><span class="src">7 weeks, 10–30 h/week · free to audit, certificate $299</span><p>Search, probability, optimization, machine learning, neural networks and language models, with programming projects.</p><p class="fpa"><b>Good for</b>Strong foundation and a well-known certificate, but a lot of hours and coding.</p></article>
+    </div></div>
+    <div class="egroup"><h3>Business schools and universities</h3><div class="essays">
+      <article class="essay"><span class="src">MIT Learn</span><h4><a href="https://learn.mit.edu/courses/course-v1:UAI_SOURCE+UAI.FIN.1" target="_blank" rel="noopener">AI and Finance</a></h4><span class="src">Self-paced · no coding · $100 with certificate</span><p>How AI and language models change financial analysis and decisions. One of the industry courses in MIT&#x27;s Universal AI program.</p><p class="fpa"><b>Good for</b>A low-cost, finance-specific course with a certificate from MIT.</p></article>
+      <article class="essay"><span class="src">Wharton · Coursera</span><h4><a href="https://www.coursera.org/specializations/ai-for-business-wharton" target="_blank" rel="noopener">AI for Business Specialization</a></h4><span class="src">4 courses, about 4 months at 2 h/week · Coursera subscription</span><p>AI basics, marketing and finance uses, people management, strategy and governance. No coding.</p><p class="fpa"><b>Good for</b>For choosing and ranking AI projects. It launched in 2021, so generative AI is only a small part.</p></article>
+      <article class="essay"><span class="src">Harvard Business School Online</span><h4><a href="https://online.hbs.edu/courses/ai-essentials-for-business/" target="_blank" rel="noopener">AI Essentials for Business</a></h4><span class="src">16–24 hours, 90 days of access · $1,949</span><p>Case studies on how AI changes business and operating models.</p><p class="fpa"><b>Good for</b>Strategic, not for daily Excel work. Useful for making the case to leadership.</p></article>
+      <article class="essay"><span class="src">Columbia Executive Education · Wall Street Prep</span><h4><a href="https://execed.business.columbia.edu/programs/ai-business-finance" target="_blank" rel="noopener">AI for Business &amp; Finance Certificate</a></h4><span class="src">8 weeks, about 10 h/week · $5,000 · next run 15 March–9 May 2027</span><p>Machine learning, predictive analytics and generative AI on finance cases, with some Python and live office hours.</p><p class="fpa"><b>Good for</b>The most finance-specific program here. One for an employer&#x27;s training budget.</p></article>
+    </div></div>
+    <div class="egroup"><h3>Hands-on for daily finance work</h3><div class="essays">
+      <article class="essay"><span class="src">Corporate Finance Institute (CFI)</span><h4><a href="https://corporatefinanceinstitute.com/news/cfi-launches-ai-finance-professional-aifp-certification" target="_blank" rel="noopener">AI Finance Professional (AIFP) Certification</a></h4><span class="src">11 core courses, self-paced, final exam · CFI annual membership</span><p>AI in financial modeling, FP&amp;A and reporting, checking AI results, and governance.</p><p class="fpa"><b>Good for</b>Replaces CFI&#x27;s “AI for Finance Specialization”, which was retired on 27 November 2026.</p></article>
+    </div></div>
   </section>
 
   <section id="s-primer" aria-labelledby="primer-h">
