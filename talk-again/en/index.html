@@ -98,6 +98,7 @@ footer{background:#35102b;color:#fff;font-size:15px;display:grid;gap:10px;paddin
 B.forEach(b=>b.onclick=()=>{B.forEach(c=>c.setAttribute("aria-pressed",String(c===b)));a.innerHTML=document.getElementById("mf"+b.dataset.i).innerHTML})}</script>
 <script>// Talk Again: Zähler für den Verkaufstest. Nur Summen, keine Cookies, keine Kennung. Platzhalter füllt tester.py.
 (()=>{const U="https://tjdlwfyendohmxhdwxqu.supabase.co",K="sb_publishable_PenEB3wARo9L9B0GMmcG1g_Qm7LQ-xs",S="paare_en",ART="seite";
+ window.TA_SB={u:U,k:K};   // Kai 23.12.: Seiten-Feedback (Testphase) auf Seiten ohne Konto, z. B. Kostprobe – nur Adresse + öffentlicher Schlüssel
  const z=e=>{try{if(localStorage.getItem("ta-betreiber"))return;fetch(U+"/rest/v1/rpc/zaehl",{method:"POST",keepalive:true,headers:{apikey:K,"content-type":"application/json"},body:JSON.stringify({s:S,e})}).catch(()=>{})}catch{}};
  const war=new Set,einmal=e=>{if(!war.has(e)){war.add(e);z(e)}};
  if(ART==="seite"){einmal("besuch");
