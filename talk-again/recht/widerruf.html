@@ -10,9 +10,11 @@
 <p>Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
 <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
 <p>Um dein Widerrufsrecht auszuüben, musst du uns (Kai Groteke, Talk Again, Lange Str. 10a, 45892 Gelsenkirchen, Deutschland, Telefon: +49 163 2559891, E-Mail: <a href="mailto:info@meintrendio.de?subject=Widerruf">info@meintrendio.de</a>) mittels einer eindeutigen Erklärung (z. B. eine E-Mail oder ein mit der Post versandter Brief) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+<p>Du kannst dein Widerrufsrecht auch online unter <a href="kontakt.html#widerrufen">https://kaig78.github.io/public/talk-again/recht/kontakt.html</a> ausüben (Knopf „Vertrag widerrufen“). Wenn du diese Online-Funktion nutzt, schicken wir dir unverzüglich auf einem dauerhaften Datenträger (per E-Mail) eine Eingangsbestätigung mit dem Inhalt deiner Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.</p>
 <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>
-<!-- Anwalt: Widerrufsbutton nach § 356a BGB (seit 19.06.2026) – ob das Muster (Anlage 1) inzwischen einen Satz zur Widerrufsfunktion verlangt und ob
-     wir eine eigene Funktion auf der Website brauchen (siehe recht_anwalt/PRUEFUNG_CLAUDE.md Punkt 2). Bis dahin: Widerruf per E-Mail/Brief. -->
+<!-- Kai 23.12.: Widerrufsfunktion nach § 356a BGB gebaut (recht/kontakt.html#widerrufen: „Vertrag widerrufen“ → Felder → „Widerruf bestätigen“ →
+     Eingangsbestätigung per Mail, konten/kontakt.ts). Satz oben = Gestaltungshinweis Anlage 1 EGBGB (geduzt). Adresse ändert sich beim Umzug auf
+     eigene Domain. Anwalt: recht_anwalt/FRAGEN.md (Frage 18). -->
 
 <h2>Folgen des Widerrufs</h2>
 <p>Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet.</p>
@@ -24,11 +26,11 @@
 <li>bestätigt hast, dass du weißt, dass du durch deine Zustimmung mit Beginn der Bereitstellung dein Widerrufsrecht verlierst, und</li>
 <li>wir dir den Vertrag mit diesen Angaben per E-Mail bestätigt haben (§ 356 Abs. 6 BGB).</li>
 </ul>
-<p>Auf der Bezahlseite wählst du dazu im Pflichtfeld „Widerrufsrecht / Right of withdrawal“ zwischen „Sofort starten, Widerrufsrecht erlischt“ und „14 Tage Widerrufsrecht behalten“; außerdem stimmst du mit einem nicht vorausgewählten Haken den Nutzungsbedingungen zu. Wählst du „14 Tage Widerrufsrecht behalten“, behältst du dein Widerrufsrecht für vierzehn Tage.</p>
+<p>Auf der Bezahlseite setzt du dazu einen nicht vorausgewählten Pflicht-Haken mit dem Text: „Ich möchte, dass der Kurs sofort startet, und weiß, dass mein Widerrufsrecht damit erlischt. Es gelten die Nutzungsbedingungen.“ Ohne diesen Haken ist kein Kauf möglich.</p>
 <p>Das gilt für alle drei Angebote (einzelner Kurs, „Alle Kurse – 1 Jahr“, „Alle Kurse – für immer“).</p>
 <!-- Anwalt: (1) Duzen statt „Sie“ – bleibt die Gesetzlichkeitsfiktion des Musters erhalten? (2) Seit 23.12. Stripe normal: Vertragspartner ist Kai,
      Stripe nur Zahlungsdienstleister. (3) Dauerhafter Datenträger (§ 312f Abs. 3 BGB): Text dieser Seite + AGB stehen seit 23.12. als Klartext in der
-     Kaufbestätigung (konten/vertragstext.py). Reicht die Auswahl im Stripe-Pflichtfeld (Dropdown) als ausdrückliche Zustimmung? -->
+     Kaufbestätigung (konten/vertragstext.py). Reicht der Stripe-Pflicht-Haken mit Verzichtstext (custom_text) als ausdrückliche Zustimmung, obwohl ohne ihn kein Kauf möglich ist (Freiwilligkeit)? -->
 
 <h2>Muster-Widerrufsformular</h2>
 <!-- Anwalt: Wortlaut Anlage 2 EGBGB nennt „Waren/Dienstleistung“; „Bereitstellung digitaler Inhalte“ hier ergänzt – zulässig? -->
@@ -45,5 +47,5 @@ Datum: ____________</p>
 </div>
 
 <p style="margin-top:40px"><small>Stand: 23.12.2026</small></p>
-<footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">Nutzungsbedingungen</a> · <a href="widerruf.html">Widerruf</a> · <a href="en/widerruf.html" lang="en">English</a></footer>
+<footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">Nutzungsbedingungen</a> · <a href="widerruf.html">Widerruf</a> · <a href="kontakt.html">Kontakt</a> · <a href="kontakt.html#widerrufen"><b>Vertrag widerrufen</b></a> · <a href="en/widerruf.html" lang="en">English</a></footer>
 </body></html>

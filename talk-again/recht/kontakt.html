@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="de"><head><link rel="icon" href="../favicon.svg" type="image/svg+xml"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kontakt und Widerruf – Talk Again</title>
+<style>body{font:17px/1.6 Figtree,system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 18px 60px;color:#35102b;background:#fff}h1{font:700 34px/1.2 Gabarito,system-ui,sans-serif;margin:0 0 6px}h2{font:700 24px/1.25 Gabarito,system-ui,sans-serif;margin:0 0 8px}small{color:#6b4a60}a{color:#a8361f}.zur{margin:0 0 18px;font-weight:600}.zur a{text-decoration:none}footer{margin-top:40px;border-top:1px solid #eadfe4;padding-top:14px;font-size:15px}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.wahl a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:14px 18px;border:2px solid #35102b;border-radius:22px;text-decoration:none;color:#35102b;font:700 18px/1.25 Gabarito,system-ui,sans-serif;transition:transform .18s}.wahl a span{font:400 15px/1.35 Figtree,system-ui,sans-serif;color:#6b4a60;margin-top:2px}.wahl a.an{background:#35102b;color:#fff}.wahl a.an span{color:#ffe6eb}.wahl a:active{transform:scale(.97)}
+section.teil{border:2px solid #eadfe4;border-radius:22px;padding:24px 18px;margin:0 0 24px;scroll-margin-top:14px}section.teil>p{margin:0 0 14px}
+label{display:block;font-weight:600;margin:18px 0 6px}label .fr{font-weight:400;color:#6b4a60}.hilfe{display:block;font-size:15px;color:#6b4a60;margin:-2px 0 6px}
+input,select,textarea{box-sizing:border-box;width:100%;font:17px/1.4 Figtree,system-ui,sans-serif;color:#35102b;background:#fff;border:2px solid #cdbac4;border-radius:14px;padding:12px 14px}textarea{min-height:130px;resize:vertical}select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2335102b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.wahl a:focus-visible{outline:3px solid #b8321b;outline-offset:2px}[aria-invalid=true]{border-color:#b8321b}
+.fehl{display:block;color:#a8361f;font-weight:600;font-size:15px;margin-top:6px}.fehl:empty{display:none}
+button{display:block;width:100%;margin:24px 0 8px;min-height:54px;border:0;border-radius:22px;background:#35102b;color:#fff;font:700 18px Gabarito,system-ui,sans-serif;cursor:pointer;transition:transform .18s}button:active{transform:scale(.97)}button[disabled]{opacity:.6;cursor:wait}button.wr{background:#b8321b}
+.leise{font-size:15px;color:#6b4a60;margin:8px 0 0}.topf{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.meldung{display:none;border-radius:22px;padding:18px;margin:0 0 24px;background:#fff3d9}.meldung:target,.meldung.zeig{display:block}.meldung h2{font-size:22px}.meldung p{margin:6px 0 0}.meldung.gut{background:#ffe6eb}
+.post{margin:0 0 24px}
+@media (max-width:520px){body{margin-top:24px}h1{font-size:30px}.wahl{grid-template-columns:1fr;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body>
+<!-- Kai 23.12.2026: Kontakt- und Widerrufsformular. Widerruf = elektronische Widerrufsfunktion nach § 356a BGB:
+     Knopf „Vertrag widerrufen“ (oben + in jeder Fußzeile) → Felder Name, Angaben zum Vertrag, E-Mail für die Bestätigung → Knopf „Widerruf bestätigen“
+     → sofort Eingangsbestätigung per Mail mit Inhalt, Datum und Uhrzeit (konten/kontakt.ts, konten/schema21_kontakt.sql).
+     Ohne JS: normales Formular an die Edge Function, die zurück auf #danke-… / #fehler-… leitet (Anzeige per CSS :target).
+     https://tjdlwfyendohmxhdwxqu.supabase.co ersetzt tester.py beim Zusammenbauen. Anwalt: recht_anwalt/FRAGEN.md (Kontakt-/Widerrufsformular). -->
+<p class="zur"><a href="../index.html">‹ Talk Again</a></p>
+<h1>Kontakt</h1>
+<p>Schreib uns einfach. Wir antworten meist innerhalb von zwei Werktagen. Du willst einen Kauf widerrufen? Das geht hier auch.</p>
+
+<div class="meldung gut" id="danke-nachricht" tabindex="-1"><h2>Danke für deine Nachricht!</h2><p>Sie ist bei uns angekommen. Wir haben dir eine kurze Bestätigung per E-Mail geschickt und melden uns bald.</p></div>
+<div class="meldung gut" id="danke-widerruf" tabindex="-1"><h2>Dein Widerruf ist eingegangen.</h2><p>Wir haben dir sofort eine Eingangsbestätigung mit Datum und Uhrzeit per E-Mail geschickt. Wir melden uns in den nächsten Tagen bei dir.</p></div>
+<div class="meldung" id="fehler-eingabe" tabindex="-1"><h2>Da fehlt noch etwas.</h2><p>Bitte prüf deine Angaben, vor allem die E-Mail-Adresse, und schick das Formular noch einmal ab.</p></div>
+<div class="meldung" id="fehler-limit" tabindex="-1"><h2>Gerade kamen sehr viele Nachrichten.</h2><p>Bitte versuch es in einer Stunde noch einmal oder schreib uns an <a href="mailto:info@meintrendio.de">info@meintrendio.de</a>.</p></div>
+<div class="meldung" id="fehler-server" tabindex="-1"><h2>Das hat gerade nicht geklappt.</h2><p>Bitte versuch es gleich noch einmal oder schreib uns an <a href="mailto:info@meintrendio.de">info@meintrendio.de</a>.</p></div>
+
+<nav class="wahl" aria-label="Was möchtest du tun?">
+<a href="#nachricht" id="w-nachricht">Nachricht schreiben<span>Frage, Problem, Rückgabe</span></a>
+<a href="#widerrufen" id="w-widerrufen">Vertrag widerrufen<span>Kauf innerhalb der Frist widerrufen</span></a>
+</nav>
+
+<section class="teil" id="nachricht" aria-labelledby="h-nachricht">
+<h2 id="h-nachricht">Nachricht schreiben</h2>
+<form method="post" action="https://tjdlwfyendohmxhdwxqu.supabase.co/functions/v1/kontakt" data-art="nachricht" novalidate>
+<input type="hidden" name="art" value="nachricht"><input type="hidden" name="sprache" value="de">
+<label for="n-mail">Deine E-Mail-Adresse</label>
+<span class="hilfe" id="n-mail-h">Dorthin schicken wir unsere Antwort.</span>
+<input id="n-mail" name="mail" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="n-mail-h n-mail-f"><span class="fehl" id="n-mail-f"></span>
+<label for="n-name">Dein Name <span class="fr">(freiwillig)</span></label>
+<input id="n-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="n-name-f"><span class="fehl" id="n-name-f"></span>
+<label for="n-thema">Worum geht es?</label>
+<select id="n-thema" name="thema" required aria-describedby="n-thema-f"><option value="frage">Frage</option><option value="problem">Problem</option><option value="rueckgabe">Rückgabe / Erstattung</option><option value="sonstiges">Sonstiges</option></select><span class="fehl" id="n-thema-f"></span>
+<label for="n-text">Deine Nachricht</label>
+<textarea id="n-text" name="text" required maxlength="3000" aria-describedby="n-text-f"></textarea><span class="fehl" id="n-text-f"></span>
+<div class="topf" aria-hidden="true"><label for="n-web">Webseite (bitte leer lassen)</label><input id="n-web" name="webseite" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Nachricht senden</button>
+<p class="leise">Wir nutzen deine Angaben nur, um dir zu antworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</form>
+</section>
+
+<section class="teil" id="widerrufen" aria-labelledby="h-widerrufen">
+<h2 id="h-widerrufen">Vertrag widerrufen</h2>
+<p>Füll die Felder aus und tipp auf „Widerruf bestätigen“. Du bekommst sofort eine Eingangsbestätigung per E-Mail. Ob dir eine Erstattung zusteht, steht in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>
+<form method="post" action="https://tjdlwfyendohmxhdwxqu.supabase.co/functions/v1/kontakt" data-art="widerruf" novalidate>
+<input type="hidden" name="art" value="widerruf"><input type="hidden" name="sprache" value="de">
+<label for="w-name">Dein Name</label>
+<input id="w-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="w-name-f"><span class="fehl" id="w-name-f"></span>
+<label for="w-mail">E-Mail-Adresse, mit der du gekauft hast</label>
+<span class="hilfe" id="w-mail-h">Dorthin schicken wir die Eingangsbestätigung.</span>
+<input id="w-mail" name="mail" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="w-mail-h w-mail-f"><span class="fehl" id="w-mail-f"></span>
+<label for="w-vertrag">Was hast du gekauft?</label>
+<span class="hilfe" id="w-vertrag-h">Zum Beispiel „Für Paare“, die Rechnungsnummer (TA-…) aus deiner Kaufbestätigung oder das Kaufdatum.</span>
+<input id="w-vertrag" name="vertrag" type="text" required maxlength="300" aria-describedby="w-vertrag-h w-vertrag-f"><span class="fehl" id="w-vertrag-f"></span>
+<label for="w-text">Grund <span class="fr">(freiwillig – du musst keinen Grund nennen)</span></label>
+<textarea id="w-text" name="text" maxlength="1000" aria-describedby="w-text-f"></textarea><span class="fehl" id="w-text-f"></span>
+<div class="topf" aria-hidden="true"><label for="w-web">Webseite (bitte leer lassen)</label><input id="w-web" name="webseite" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="wr">Widerruf bestätigen</button>
+<p class="leise">Wir nutzen deine Angaben nur, um deinen Widerruf zu bearbeiten und nachzuweisen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</form>
+</section>
+
+<p class="post">Lieber per E-Mail? Schreib an <a href="mailto:info@meintrendio.de">info@meintrendio.de</a>. Den Widerruf kannst du auch per Brief schicken, die Anschrift steht im <a href="impressum.html">Impressum</a>.</p>
+
+<footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">Nutzungsbedingungen</a> · <a href="widerruf.html">Widerruf</a> · <a href="kontakt.html">Kontakt</a> · <a href="kontakt.html#widerrufen"><b>Vertrag widerrufen</b></a> · <a href="en/kontakt.html" lang="en">English</a></footer>
+<script>
+(()=>{const T={mail:"Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de.",name:"Bitte gib deinen Namen ein.",name_lang:"Bitte höchstens 80 Zeichen.",vertrag:"Bitte schreib, was du gekauft hast, zum Beispiel „Für Paare“ oder die Rechnungsnummer.",text:"Bitte schreib uns eine Nachricht.",text_lang:"Das ist zu lang. Bitte kürzer fassen.",thema:"Bitte wähl ein Thema.",
+ sende:"Einen Moment …",gutN:"Danke für deine Nachricht!",gutN2:"Sie ist bei uns angekommen. Wir haben dir eine kurze Bestätigung an <b></b> geschickt und melden uns bald.",gutW:"Dein Widerruf ist eingegangen.",gutW2:"Eingegangen am <b></b>. Wir haben dir sofort eine Eingangsbestätigung an <b></b> geschickt. Wir melden uns in den nächsten Tagen bei dir.",
+ eing:"Eingegangen am ",ohneMail:"Die Bestätigungsmail konnte gerade nicht verschickt werden. Bei uns ist trotzdem alles angekommen. Bitte mach ein Bildschirmfoto von dieser Seite – wir schicken die Bestätigung nach.",
+ limit:"Gerade kamen sehr viele Nachrichten. Bitte versuch es in einer Stunde noch einmal oder schreib uns an info@meintrendio.de.",server:"Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an info@meintrendio.de.",netz:"Keine Verbindung. Bitte prüf dein Internet und versuch es noch einmal – oder schreib uns an info@meintrendio.de.",zusammen:"Bitte prüf die markierten Felder.",
+ lang:"de-DE",um:" um ",uhr:" Uhr"};
+ const MAILRE=/^[^@\s<>,;"]+@[^@\s<>,;"]+\.[a-z]{2,}$/i;
+ const teile=["nachricht","widerrufen"],wahl=a=>{for(const t of teile){const s=document.getElementById(t),w=document.getElementById("w-"+t);s.hidden=t!==a;w.classList.toggle("an",t===a);w.setAttribute("aria-current",t===a?"true":"false")}};
+ const start=()=>{const h=location.hash.slice(1);wahl(h==="widerrufen"||h==="danke-widerruf"?"widerrufen":"nachricht");const m=document.getElementById(h);if(m&&m.classList.contains("meldung"))m.focus()};
+ for(const t of teile)document.getElementById("w-"+t).addEventListener("click",e=>{e.preventDefault();wahl(t);history.replaceState(null,"","#"+t);const s=document.getElementById(t);s.scrollIntoView({block:"start"});s.querySelector("input:not([type=hidden]),select,textarea").focus({preventScroll:true})});
+ addEventListener("hashchange",start);start();
+ const zeit=iso=>{const d=new Date(iso);return d.toLocaleDateString(T.lang,{timeZone:"Europe/Berlin",day:"2-digit",month:T.lang==="en-GB"?"long":"2-digit",year:"numeric"})+T.um+d.toLocaleTimeString("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit"})+T.uhr};
+ for(const f of document.querySelectorAll("form[data-art]")){
+  const art=f.dataset.art,el=n=>f.elements[n],btn=f.querySelector("button"),btnText=btn.textContent;
+  const box=document.createElement("div");box.className="meldung";box.setAttribute("role","alert");box.tabIndex=-1;f.prepend(box);
+  const setz=(n,t)=>{const i=el(n),s=document.getElementById(i.id+"-f");s.textContent=t||"";i.setAttribute("aria-invalid",t?"true":"false")};
+  const pruef=()=>{const v=n=>(el(n)?.value||"").trim(),F={};
+   if(!MAILRE.test(v("mail")))F.mail=T.mail;
+   if(art==="widerruf"){if(!v("name"))F.name=T.name;else if(v("name").length>80)F.name=T.name_lang;if(!v("vertrag"))F.vertrag=T.vertrag;if(v("text").length>1000)F.text=T.text_lang}
+   else{if(v("name").length>80)F.name=T.name_lang;if(!v("text"))F.text=T.text;else if(v("text").length>3000)F.text=T.text_lang}
+   for(const n of["mail","name","vertrag","text"])if(el(n))setz(n,F[n]);return F};
+  for(const n of["mail","name","vertrag","text"])el(n)?.addEventListener("blur",()=>{if(el(n).getAttribute("aria-invalid")==="true")pruef()});
+  const zeigen=(t)=>{box.textContent=t;box.classList.add("zeig");box.focus()};
+  f.addEventListener("submit",async e=>{e.preventDefault();box.classList.remove("zeig");
+   const F=pruef(),erst=Object.keys(F)[0];if(erst){zeigen(T.zusammen);el(erst).focus();return}
+   if(f.action.includes("@@")){zeigen(T.server);return}
+   const daten={};for(const [k,v] of new FormData(f))daten[k]=v;
+   btn.disabled=true;btn.textContent=T.sende;
+   try{const r=await fetch(f.action,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(daten)});const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){const ok=document.createElement("div");ok.className="meldung gut zeig";ok.setAttribute("role","status");ok.tabIndex=-1;
+     const h=document.createElement("h2"),p=document.createElement("p");
+     if(art==="widerruf"){h.textContent=T.gutW;p.innerHTML=T.gutW2;const b=p.querySelectorAll("b");b[0].textContent=zeit(j.eingang);b[1].textContent=daten.mail}
+     else{h.textContent=T.gutN;p.innerHTML=T.gutN2;p.querySelector("b").textContent=daten.mail}
+     if(!j.bestaetigung){p.textContent=T.ohneMail;if(art==="widerruf"){const z=document.createElement("b");z.textContent=zeit(j.eingang);p.prepend(T.eing,z,". ")}}ok.append(h,p);
+     f.replaceWith(ok);ok.focus();return}
+    if(r.status===400&&Array.isArray(j.felder)){for(const n of j.felder)if(el(n))setz(n,T[n]||T.zusammen);zeigen(T.zusammen);const n0=j.felder.find(n=>el(n));if(n0)el(n0).focus()}
+    else zeigen(r.status===429?T.limit:T.server)}
+   catch{zeigen(T.netz)}
+   finally{btn.disabled=false;btn.textContent=btnText}})}})();
+</script>
+</body></html>
