@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Gentle and Lowly by Dane Ortlund – Summary</title>
+<link rel="icon" href="https://kaig78.github.io/public/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://kaig78.github.io/public/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://kaig78.github.io/public/apple-touch-icon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper: #f5f3ee;
+  --paper-2: #e9e6dc;
+  --card: #fdfcf8;
+  --ink: #1f2219;
+  --ink-2: #4a4d40;
+  --ink-3: #7c7e70;
+  --rule: #d9d6c9;
+  --accent: #4f6146;
+  --accent2: #b9a77a;
+  --p1: #46613f;
+  --p2: #3d6680;
+  --p3: #9a6a2c;
+  --p4: #9b4a55;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --measure: 64ch;
+  --frame: 1180px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --paper: #141611;
+  --paper-2: #1d2019;
+  --card: #20241c;
+  --ink: #efeee6;
+  --ink-2: #c2c3b6;
+  --ink-3: #8f9283;
+  --rule: #33382b;
+  --accent: #9fbf91;
+  --accent2: #d8c690;
+  --p1: #9cc58f;
+  --p2: #8fbcdb;
+  --p3: #e0b06e;
+  --p4: #e797a2;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141611;
+  --paper-2: #1d2019;
+  --card: #20241c;
+  --ink: #efeee6;
+  --ink-2: #c2c3b6;
+  --ink-3: #8f9283;
+  --rule: #33382b;
+  --accent: #9fbf91;
+  --accent2: #d8c690;
+  --p1: #9cc58f;
+  --p2: #8fbcdb;
+  --p3: #e0b06e;
+  --p4: #e797a2;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.frame { max-width: var(--frame); margin-inline: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--p1); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.prose { max-width: var(--measure); display: grid; gap: 1em; }
+.prose p { color: var(--ink); }
+.muted { color: var(--ink-2); }
+strong { font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Movement colour helpers */
+.c-p1   { --c: var(--p1); }
+.c-p2 { --c: var(--p2); }
+.c-p3  { --c: var(--p3); }
+.c-p4   { --c: var(--p4); }
+.dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: var(--c); vertical-align: .05em; }
+
+/* ---------- Masthead ---------- */
+.mast {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-block: 22px; border-bottom: 1px solid var(--rule);
+}
+.mast nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.mast nav a { text-decoration: none; }
+.mast nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+  padding-block: clamp(32px, 6vw, 72px) 8px;
+}
+.hero h1 {
+  font-size: clamp(54px, 10.5vw, 132px);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: .86;
+  letter-spacing: -.035em;
+  margin-left: -.03em;
+  color: var(--p1);
+}
+.hero h1 .pre {
+  display: block;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: -.005em;
+  line-height: 1.1;
+  margin: 0 0 .35em .08em;
+  color: var(--ink-2);
+}
+.hero .sub {
+  font-family: var(--display);
+  font-stretch: 100%;
+  font-weight: 650;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+  margin-top: 22px;
+}
+.hero .dek {
+  font-style: italic;
+  font-size: clamp(19px, 1.9vw, 23px);
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin-top: 18px;
+  max-width: 38ch;
+}
+.hero .byline { margin-top: 22px; display: flex; gap: 10px 20px; flex-wrap: wrap; }
+.cover {
+  justify-self: end;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  aspect-ratio: 720 / 1069;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 var(--rule), 0 24px 48px -18px rgba(10, 20, 50, .4), 0 8px 18px -10px rgba(10, 20, 50, .3);
+  transform: rotate(1.6deg);
+  background: var(--paper-2);
+  object-fit: cover;
+}
+
+/* ---------- Sections ---------- */
+section { padding-top: clamp(56px, 8vw, 104px); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 28px; }
+.sec-head h2 {
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 850;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.sec-head .lede { font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 52ch; }
+
+/* Part openers */
+.part {
+  margin-top: clamp(64px, 9vw, 120px);
+  padding-top: 26px;
+  border-top: 3px solid var(--c, var(--ink));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: end;
+}
+.part h2 {
+  font-size: clamp(44px, 7.5vw, 96px);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: .9;
+  letter-spacing: -.03em;
+}
+.part h2 em { font-style: normal; color: var(--c); }
+.part .lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); }
+.part .partno { grid-column: 1 / -1; }
+
+/* Chapter blocks */
+.chapter {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 20px 40px;
+  padding-top: clamp(44px, 6vw, 72px);
+}
+.chapter > .gutter { position: relative; }
+.chapter .chno {
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 92px;
+  line-height: .8;
+  color: var(--c, var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+.chapter .gutter .label { margin-top: 12px; display: block; }
+.chapter h3 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 1.05;
+  letter-spacing: -.015em;
+}
+.chapter .idea {
+  font-size: 22px;
+  line-height: 1.45;
+  margin-top: 12px;
+  max-width: 46ch;
+  font-style: italic;
+}
+.chapter .body { display: grid; gap: 28px; }
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: var(--measure); }
+.points li { padding-left: 26px; position: relative; }
+.points li::before {
+  content: ""; position: absolute; left: 2px; top: .72em;
+  width: 12px; height: 2px; background: var(--c, var(--ink));
+}
+.story {
+  max-width: var(--measure);
+  border-left: 2px solid var(--c, var(--ink));
+  padding: 2px 0 2px 20px;
+  display: grid; gap: 6px;
+}
+.story p { font-size: 17px; color: var(--ink-2); }
+
+/* ---------- Figures ---------- */
+.fig {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: clamp(18px, 3vw, 28px);
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+.fig svg.wide { max-width: 640px; margin-inline: auto; }
+.fig h4 { font-size: 20px; font-weight: 750; font-stretch: 104%; letter-spacing: -.005em; line-height: 1.2; }
+.fig .cap { font-size: 15px; color: var(--ink-2); line-height: 1.5; max-width: 70ch; }
+.fig .src { font-family: var(--mono); font-size: 11.5px; letter-spacing: .03em; color: var(--ink-3); }
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fig svg text { font-family: var(--mono); fill: var(--ink-2); }
+.fig svg .t-ink { fill: var(--ink); }
+.fig svg .t-mute { fill: var(--ink-3); }
+
+/* Stat strip */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.stat { background: var(--card); padding: 20px; display: grid; gap: 8px; align-content: start; }
+.stat .big { font-family: var(--display); font-weight: 850; font-stretch: 100%; font-size: 36px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat p { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+/* ---------- Book map ---------- */
+.map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.map .col { border-top: 2px solid var(--c, var(--ink)); padding-top: 14px; display: grid; gap: 14px; align-content: start; }
+.map h3 { font-size: 26px; font-weight: 850; font-stretch: 115%; letter-spacing: -.01em; }
+.map ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.map li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px; font-size: 16px; line-height: 1.4; }
+.map li a { text-decoration: none; }
+.map li a:hover b { text-decoration: underline; }
+.map li span:first-child { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.map li b { font-family: var(--display); font-weight: 700; font-stretch: 100%; display: block; font-size: 16px; }
+
+.intro2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--display); font-weight: 700; font-stretch: 100%; font-size: 15px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--c, var(--ink)); color: var(--c, var(--ink)); }
+.chip.ghost { border-style: dashed; color: var(--ink-3); border-color: var(--ink-3); }
+
+/* two-column compare */
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--rule); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
+.compare > div { background: var(--card); padding: 18px; display: grid; gap: 8px; align-content: start; }
+.compare h5 { font-family: var(--display); font-size: 18px; font-weight: 800; font-stretch: 105%; margin: 0; color: var(--c, var(--ink)); }
+.compare ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); }
+
+/* flipped readings */
+.flip { display: grid; gap: 10px; }
+.flip .q { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 16px; }
+.flip .q span:first-child { color: var(--ink-3); }
+.flip .q span:nth-child(2) { font-family: var(--mono); color: var(--p3); text-align: center; }
+.flip .q span:last-child { font-family: var(--display); font-weight: 700; font-stretch: 100%; }
+.flip .hd span { font-family: var(--mono) !important; font-size: 11px !important; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3) !important; font-weight: 400 !important; }
+
+/* three steps */
+.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.steps3 div { border-top: 3px solid var(--c, var(--ink)); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.steps3 b { font-family: var(--display); font-weight: 850; font-stretch: 108%; font-size: 19px; }
+.steps3 span { font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* gifts of the core members */
+.gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gifts div { border-radius: 6px; padding: 14px; border: 1px solid color-mix(in srgb, var(--p4) 35%, var(--rule)); background: color-mix(in srgb, var(--p4) 7%, var(--card)); display: grid; gap: 4px; align-content: start; }
+.gifts b { font-family: var(--display); font-weight: 850; font-stretch: 110%; font-size: 20px; color: var(--p4); }
+.gifts span { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+
+/* pull quote */
+.pull {
+  max-width: 30ch;
+  font-family: var(--display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: clamp(26px, 3.3vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  margin: 0;
+  color: var(--c, var(--ink));
+}
+.pull + .label { margin-top: 10px; display: block; }
+
+/* toolkit */
+.toolkit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.toolkit .col { display: grid; gap: 12px; align-content: start; }
+.toolkit h3 { font-size: 24px; font-weight: 850; font-stretch: 115%; border-top: 3px solid var(--c, var(--ink)); padding-top: 12px; color: var(--c, var(--ink)); }
+.tk { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 4px; }
+.tk b { font-family: var(--display); font-weight: 750; font-stretch: 100%; font-size: 16.5px; line-height: 1.25; }
+.tk span { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+
+.epilogue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.xlink { display: grid; gap: 8px; border-left: 3px solid var(--accent2); padding: 6px 0 6px 20px; }
+.xlink a { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-size: 22px; line-height: 1.2; }
+
+footer { margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer p { font-size: 14px; color: var(--ink-3); max-width: 70ch; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .cover { justify-self: start; max-width: 230px; order: -1; transform: rotate(-1.2deg); }
+  .intro2, .epilogue, .part { grid-template-columns: 1fr; }
+  .map { grid-template-columns: 1fr; }
+  .toolkit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chapter { grid-template-columns: 1fr; gap: 14px; }
+  .chapter .chno { font-size: 72px; }
+  .chapter .gutter { display: flex; align-items: flex-end; gap: 16px; }
+  .chapter .gutter .label { margin: 0 0 6px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .compare, .steps3, .gifts, .toolkit { grid-template-columns: 1fr; }
+  .flip .q { grid-template-columns: 1fr; gap: 2px; }
+  .flip .q span:nth-child(2) { text-align: left; }
+  .flip .hd { display: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .sub, .hero .dek, .hero .byline, .cover { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .sub { animation-delay: .08s; }
+  .hero .dek { animation-delay: .16s; }
+  .hero .byline { animation-delay: .22s; }
+  .cover { animation-delay: .1s; }
+  @keyframes rise { from { transform: translateY(14px); } }
+  .cover { animation-name: rise-cover; }
+  @keyframes rise-cover { from { transform: translateY(18px) rotate(1.6deg); } to { transform: rotate(1.6deg); } }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  @keyframes rise-cover { from { transform: translateY(18px) rotate(-1.2deg); } to { transform: rotate(-1.2deg); } }
+}
+
+.hero h1 { color: var(--p1); }
+.verse { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--c, var(--ink-3)); display:block; margin-top:8px; }
+.qa { display:grid; gap:12px; max-width: var(--measure); }
+.qa div { background: var(--card); border:1px solid var(--rule); border-left:3px solid var(--c, var(--ink)); border-radius:6px; padding:14px 16px; display:grid; gap:4px; }
+.qa b { font-family: var(--display); font-weight:750; font-size:16.5px; }
+.qa span { font-size:15.5px; color: var(--ink-2); line-height:1.5; }
+.chapter .chno.sm { font-size: 64px; white-space: nowrap; }
+@media (max-width:900px){ .chapter .chno.sm { font-size: 52px; } }
+.timeline { display:grid; gap:0; max-width: 760px; }
+.timeline div { display:grid; grid-template-columns: 120px minmax(0,1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.timeline b { font-family: var(--display); font-weight: 800; color: var(--c, var(--ink)); }
+.timeline span { font-size: 16px; color: var(--ink-2); }
+@media (max-width:560px){ .timeline div { grid-template-columns: 1fr; gap: 2px; } }
+
+</style>
+<script>(function(){try{fetch("https://gym-calendar-tau.vercel.app/api/s?p="+encodeURIComponent(location.pathname)+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer)+"&s="+screen.width,{keepalive:true,mode:"no-cors"})}catch(e){}})()</script>
+</head>
+<body>
+<div class="frame">
+
+<header class="mast">
+  <span class="label">Book notes · Dane Ortlund · Crossway</span>
+  <nav class="label" aria-label="Sections">
+    <a href="#idea">The idea</a>
+    <a href="#gospels">The Gospels</a>
+    <a href="#priest">Christ now</a>
+    <a href="#trinity">Father &amp; Spirit</a>
+    <a href="#old">Old Testament</a>
+    <a href="#end">To the end</a>
+    <a href="#toolkit">Practice</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1><span class="pre">Gentle and</span>Lowly</h1>
+    <p class="sub">The heart of Christ for sinners and sufferers</p>
+    <p class="dek">Not what Jesus did for you, but who he is toward you, especially on the days you have failed again. Ortlund's answer, built from the Bible and the Puritans: more tenderly than you dare to think.</p>
+    <div class="byline label">
+      <span>23 short chapters</span><span>1 verse at the centre</span><span>Puritan guides</span><span>for normal Christians</span>
+    </div>
+  </div>
+  <img class="cover" src="cover.jpg" width="586" height="900" alt="Cover of Gentle and Lowly by Dane Ortlund: the title in thin white capitals over a misty green landscape with a shepherd and sheep">
+</div>
+
+<section id="idea">
+  <div class="sec-head">
+    <span class="label">The big idea</span>
+    <h2>The one time Jesus describes his own heart</h2>
+  </div>
+  <div class="intro2">
+    <div class="prose">
+      <p>Ortlund's father pointed out to him something Spurgeon had noticed long before: across eighty-nine chapters of the four Gospels, there is only one place where Jesus tells us what his heart is like. He doesn't say austere and demanding, or exalted and dignified, or even joyful and generous. He says <em>gentle and lowly</em>, in the invitation to the weary in Matthew 11:28–30.</p>
+      <p>The book is written for the discouraged and the cynical, for people running on fumes whose Christian life feels like running up a down escalator. For those who know God loves them in general but suspect he is quietly tired of them in particular. In other words, Ortlund says, for normal Christians.</p>
+      <p>It isn't about what Christ has done; plenty of good books cover the cross. It's about who he is. A wife can list her husband's height, job and hobbies, but that isn't the same as describing the look he gives her across the table after years of marriage. This book is about that look.</p>
+      <p>The method is Puritan. Thomas Goodwin, John Owen, Richard Sibbes and John Bunyan would take a single verse and wring it dry for hundreds of pages. Ortlund calls them channels, not sources: the Bible is the source. Each chapter takes one text or one old teacher and turns the "diamond" of Christ's heart a little further.</p>
+    </div>
+    <div class="fig">
+      <h4>What we expect, and what he says</h4>
+      <svg viewBox="0 0 440 360" role="img" aria-label="Left column, what we expect Jesus to say about his heart: austere and demanding, exalted and dignified, disappointed in me, patient but wearing thin. All crossed out. Right column, what he actually says in Matthew 11:29: gentle and lowly in heart, which leads to rest for your souls.">
+        <text x="0" y="16" font-size="12" class="t-mute">WHAT WE EXPECT</text>
+        <text x="440" y="16" text-anchor="end" font-size="12" class="t-mute">MATTHEW 11:29</text>
+        <g font-size="15">
+          <text x="0" y="60" style="font-family:var(--display);font-weight:700;fill:var(--ink-3)"><tspan style="fill:var(--p4)">✕ </tspan>austere and demanding</text>
+          <text x="0" y="102" style="font-family:var(--display);font-weight:700;fill:var(--ink-3)"><tspan style="fill:var(--p4)">✕ </tspan>exalted and dignified</text>
+          <text x="0" y="144" style="font-family:var(--display);font-weight:700;fill:var(--ink-3)"><tspan style="fill:var(--p4)">✕ </tspan>disappointed in me</text>
+          <text x="0" y="186" style="font-family:var(--display);font-weight:700;fill:var(--ink-3)"><tspan style="fill:var(--p4)">✕ </tspan>patient, but wearing thin</text>
+        </g>
+        <line x1="220" y1="30" x2="220" y2="340" style="stroke:var(--rule)"/>
+        <rect x="246" y="60" width="194" height="110" rx="8" style="fill:color-mix(in srgb, var(--p1) 14%, var(--card));stroke:var(--p1)" stroke-width="2"/>
+        <text x="343" y="104" text-anchor="middle" font-size="22" style="font-family:var(--display);font-weight:850;fill:var(--p1)">gentle</text>
+        <text x="343" y="122" text-anchor="middle" font-size="12" class="t-mute">and</text>
+        <text x="343" y="148" text-anchor="middle" font-size="22" style="font-family:var(--display);font-weight:850;fill:var(--p1)">lowly</text>
+        <line x1="343" y1="172" x2="343" y2="226" style="stroke:var(--p1)" stroke-width="1.6"/>
+        <path d="M337 220 L343 230 L349 220z" style="fill:var(--p1)"/>
+        <text x="343" y="256" text-anchor="middle" font-size="15" style="font-family:var(--display);font-weight:800;fill:var(--ink)">rest for your souls</text>
+        <text x="343" y="280" text-anchor="middle" font-size="11.5">a kind yoke,</text>
+        <text x="343" y="296" text-anchor="middle" font-size="11.5">a light burden</text>
+        <text x="110" y="250" text-anchor="middle" font-size="11.5" class="t-mute">our projection:</text>
+        <text x="110" y="266" text-anchor="middle" font-size="11.5" class="t-mute">a God like us,</text>
+        <text x="110" y="282" text-anchor="middle" font-size="11.5" class="t-mute">only bigger</text>
+      </svg>
+      <p class="cap">Ortlund's recurring diagnosis: our natural intuition can only give us a God like us. We assume the rich look down on the poor and the beautiful avoid the ugly, so the holy must hold his nose around sinners. That's why we need a Bible.</p>
+    </div>
+  </div>
+
+  <div class="stats" style="margin-top:28px">
+    <div class="stat"><span class="big num">89</span><p>Chapters in the four Gospels, and only one place where Jesus describes his own heart.</p></div>
+    <div class="stat"><span class="big num">1651</span><p>Year Thomas Goodwin published <em>The Heart of Christ in Heaven Towards Sinners on Earth</em>, the book behind this one.</p></div>
+    <div class="stat"><span class="big num">1</span><p>Thing God is ever called rich in: mercy (Ephesians 2:4).</p></div>
+    <div class="stat"><span class="big num">2</span><p>Steps of the Christian life, by the epilogue: 1. Go to Jesus. 2. See step one.</p></div>
+  </div>
+
+  <div class="map" style="margin-top:48px">
+    <div class="col c-p1">
+      <span class="label">Chapters 1–12</span>
+      <h3 style="color:var(--p1)">Christ, then and now</h3>
+      <ol>
+        <li><span>01</span><a href="#ch1"><b>His Very Heart</b>Gentle and lowly</a></li>
+        <li><span>02</span><a href="#ch2"><b>His Heart in Action</b>Compassion from the gut</a></li>
+        <li><span>03</span><a href="#ch3"><b>The Happiness of Christ</b>Mercy makes him glad</a></li>
+        <li><span>04</span><a href="#ch4"><b>Able to Sympathize</b>Hebrews 4:15</a></li>
+        <li><span>05</span><a href="#ch5"><b>He Can Deal Gently</b>Hebrews 5:2</a></li>
+        <li><span>06</span><a href="#ch6"><b>I Will Never Cast Out</b>John 6:37, with Bunyan</a></li>
+        <li><span>07</span><a href="#ch7"><b>What Our Sins Evoke</b>Hosea 11:8</a></li>
+        <li><span>08</span><a href="#ch8"><b>To the Uttermost</b>His intercession now</a></li>
+        <li><span>09</span><a href="#ch9"><b>An Advocate</b>He steps to your side</a></li>
+        <li><span>10</span><a href="#ch10"><b>The Beauty of His Heart</b>Edwards to the children</a></li>
+        <li><span>11</span><a href="#ch11"><b>The Emotional Life of Christ</b>Compassion and anger</a></li>
+        <li><span>12</span><a href="#ch12"><b>A Tender Friend</b>Friend of sinners</a></li>
+      </ol>
+    </div>
+    <div class="col">
+      <span class="label">Chapters 13–18</span>
+      <h3>The whole of God</h3>
+      <ol>
+        <li><span>13</span><a href="#ch13"><b>Why the Spirit?</b>From doctrine to felt reality</a></li>
+        <li><span>14</span><a href="#ch14"><b>Father of Mercies</b>No different from the Son</a></li>
+        <li><span>15</span><a href="#ch15"><b>Natural and Strange Work</b>Lamentations 3:33</a></li>
+        <li><span>16</span><a href="#ch16"><b>The Lord, the Lord</b>Exodus 34:6–7</a></li>
+        <li><span>17</span><a href="#ch17"><b>His Ways Are Not Our Ways</b>Isaiah 55</a></li>
+        <li><span>18</span><a href="#ch18"><b>Yearning Bowels</b>Jeremiah 31:20</a></li>
+      </ol>
+    </div>
+    <div class="col c-p4">
+      <span class="label">Chapters 19–23</span>
+      <h3 style="color:var(--p4)">To the end</h3>
+      <ol>
+        <li><span>19</span><a href="#ch19"><b>Rich in Mercy</b>Ephesians 2:4</a></li>
+        <li><span>20</span><a href="#ch20"><b>Law-ish Hearts, Lavish Heart</b>Living from, not for</a></li>
+        <li><span>21</span><a href="#ch21"><b>He Loved Us Then</b>And he will now</a></li>
+        <li><span>22</span><a href="#ch22"><b>To the End</b>John 13:1</a></li>
+        <li><span>23</span><a href="#ch23"><b>Buried in His Heart</b>Forever, Ephesians 2:7</a></li>
+        <li><span>E</span><a href="#toolkit"><b>Epilogue</b>What now? Go to him</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="part c-p1" id="gospels">
+  <span class="label partno">Part one · Chapters 1–3</span>
+  <h2>What he <em>says</em>, what he does</h2>
+  <p class="lede">Jesus claims a gentle heart in Matthew 11, proves it on every road in the Gospels, and, Ortlund adds, is made happy by acting on it.</p>
+</div>
+
+<article class="chapter c-p1" id="ch1">
+  <div class="gutter"><span class="chno">1</span><span class="label">His Very Heart</span></div>
+  <div class="body">
+    <div>
+      <h3>Gentle, lowly, and kind</h3>
+      <p class="idea">In the Bible, the heart isn't just feelings. It's the motivation headquarters, what gets you out of bed. At Jesus' centre we find gentleness.</p>
+    </div>
+    <ul class="points">
+      <li><strong>"Gentle".</strong> The same Greek word appears for the meek who inherit the earth, the king who comes humble on a donkey, and the "gentle and quiet spirit" in 1 Peter. Jesus is not harsh, reactive or easily exasperated. His natural posture is open arms, not a pointed finger.</li>
+      <li><strong>"Lowly".</strong> In the New Testament this word usually means low in circumstance, the socially unimpressive guests a host cringes to see. Applied to Jesus it means accessible. No prerequisites, no hoops.</li>
+      <li><strong>Your burden qualifies you.</strong> "All who labour and are heavy laden": whether you're straining to force your life into shape or weighed down by things outside your control, you don't unburden yourself first. Rest is a gift, not a transaction.</li>
+      <li><strong>A kind yoke.</strong> The word for "easy" also means kind, as in "be kind to one another". A yoke of kindness is a non-yoke. Refusing it is like a drowning man refusing the "burden" of a life jacket.</li>
+      <li><strong>Not mushy.</strong> Just before these verses Jesus pronounces woes on unrepentant towns. Gentleness is who he is toward those who come to him. For them he can no more un-gentle himself than you can change your eye colour.</li>
+      <li>We picture Jesus touching sinners like a small boy touching a slug: face screwed up, arm stretched, quick yelp, hand withdrawn. Goodwin says we imagine him "severe and sour"; Jesus says gentleness is his nature.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch2">
+  <div class="gutter"><span class="chno">2</span><span class="label">His Heart in Action</span></div>
+  <div class="body">
+    <div>
+      <h3>Compassion is his reflex</h3>
+      <p class="idea">What he is, he does. When Jesus meets the fallenness of the world, his most natural instinct is to move toward it, not away.</p>
+    </div>
+    <ul class="points">
+      <li>A leper says "if you will"; the word means desire, and Jesus answers "I will" while touching him. With the paralysed man he speaks comfort before anyone asks. Seeing crowds "harassed and helpless", pity ignites, and he teaches, heals and feeds them.</li>
+      <li>The Gospel word for compassion literally means guts: what rises from someone's core. The two times Jesus weeps, it's for others: Jerusalem and Lazarus.</li>
+      <li><strong>Clean and unclean.</strong> Under the old law, touching something unclean made the clean person unclean. Jesus reverses it: when the Clean One touches a leper, the leper becomes clean.</li>
+      <li>Jürgen Moltmann: miracles don't interrupt the natural order, they restore it; sickness and death are the real interruption. Goodwin: Christ is "love covered over in flesh". Pull back the skin of the Terminator and you find a machine; pull it back on Christ and you find love.</li>
+      <li>Hebrews 13:8: he is the same today, now through his Spirit, closer to us than he was to the people he touched in Galilee.</li>
+    </ul>
+    <div class="fig">
+      <h4>What about his harsher side?</h4>
+      <div class="steps3 c-p1">
+        <div><b>1 · Not a seesaw</b><span>Wrath and mercy rise and fall together. The more you feel his anger at evil, the more you feel his mercy.</span></div>
+        <div><b>2 · A different question</b><span>His heart isn't one attribute among others. It asks what flows out of him most naturally.</span></div>
+        <div><b>3 · Biblical over balanced</b><span>If the Bible's portrait leans toward tenderness, lean with it. Better biblical than artificially "balanced".</span></div>
+      </div>
+      <p class="cap">Ortlund quotes J. I. Packer: a half-truth posing as the whole truth becomes an untruth. He also notes that our background (rules-heavy, chaotic or abusive) shapes which side of Jesus we are drawn to.</p>
+    </div>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch3">
+  <div class="gutter"><span class="chno">3</span><span class="label">The Happiness of Christ</span></div>
+  <div class="body">
+    <div>
+      <h3>Mercy makes him glad</h3>
+      <p class="idea">Goodwin: Christ's own joy and comfort are increased by pardoning and comforting his people.</p>
+    </div>
+    <ul class="points">
+      <li>A wealthy doctor flies his equipment into the jungle to cure a contagious disease. The sick refuse, wanting to heal on their own terms, until a few step forward. What does he feel? Joy. It's why he came. How much more if they were his own family.</li>
+      <li>Goodwin goes further: Christ gets more comfort than we do when we come, like a husband more relieved by his wife's healing than by his own.</li>
+      <li>Hebrews 12:2: "for the joy set before him he endured the cross". The joy was seeing his people forgiven. When you come for mercy, you go with the flow of his deepest wishes, not against them.</li>
+      <li>Should we draw on his mercy in a measured, reasonable way? Would a father want his suffocating child to use the oxygen tank sparingly?</li>
+      <li>We are his body, and a head nourishes and cherishes its own flesh. That's why the risen Christ asks Paul, "Why are you persecuting <em>me</em>?"</li>
+    </ul>
+  </div>
+</article>
+
+<div class="part c-p1" id="priest">
+  <span class="label partno">Part two · Chapters 4–12</span>
+  <h2>His heart in <em>heaven</em> now</h2>
+  <p class="lede">Goodwin's whole book argued one thing: the risen Christ in glory is no less approachable than the man in Galilee. Ortlund follows him through Hebrews, John and 1 John.</p>
+</div>
+
+<article class="chapter c-p1" id="ch4">
+  <div class="gutter"><span class="chno">4</span><span class="label">Able to Sympathize</span></div>
+  <div class="body">
+    <div>
+      <h3>A doctor who has had the same disease</h3>
+      <p class="idea">Goodwin chose Hebrews 4:15 because it lets us lay our hands on Christ's chest and feel his heart beat for us, like a stethoscope.</p>
+    </div>
+    <ul class="points">
+      <li>Our intuition says Jesus is with us when life goes well. The verse says the opposite: he co-suffers with us in our <em>weaknesses</em>.</li>
+      <li>He was tested "in every respect as we are". Not Zeus, not Superman: he woke with bed head, had spots at thirteen, would never have made a fitness magazine cover. He knew hunger, rejection, betrayal and loneliness. Every follower would have unfriended him at thirty-three; he will never unfriend us.</li>
+      <li>Push equally on "in every respect" and "without sin". Our sin is like a blue tint on everything we do; nothing he did had any blue in it.</li>
+      <li>Can a sinless man understand our sin? Two answers. C. S. Lewis: a man walking against the wind who lies down never learns how strong it gets; Jesus never lay down, so he knows temptation's full strength. And only someone sinless can climb into the hole and pull us out.</li>
+      <li>When a relationship sours, a friend lets you down, the impressive people laugh at you: there he sits close. He never lobs down a pep talk from heaven.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch5">
+  <div class="gutter"><span class="chno">5</span><span class="label">He Can Deal Gently</span></div>
+  <div class="body">
+    <div>
+      <h3>With all who come, whatever they did</h3>
+      <p class="idea">Hebrews 4:15 tells us <em>what</em> he feels; 5:2 tells us <em>how</em> he handles us: gently, with restrained passion.</p>
+    </div>
+    <ul class="points">
+      <li>In Israel the king represented God to the people; the priest represented the people to God. The old priests were sinners, some notoriously so. Jesus is the priest they all pointed to.</li>
+      <li>The Greek <em>metriopathein</em>, used only here, means moderated passion. He doesn't throw up his hands.</li>
+      <li>"The ignorant and wayward" isn't a category of mild sinners. Numbers 15 distinguishes accidental sins from sins "with a high hand"; the two words cover everyone. What draws his tenderness isn't how small your sin is, but whether you come.</li>
+      <li>He doesn't scold the way many of our parents did, and not because he takes sin lightly. He sees far more of it than the tip of the iceberg we see.</li>
+      <li>John Owen spent almost twenty years writing seven volumes on Hebrews. His image: a nursing father doesn't cast away a crying baby.</li>
+      <li>Look at your sin, and you can't see how you could be safe. Look at this high priest, and you can't see how you could be in danger.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch6">
+  <div class="gutter"><span class="chno">6</span><span class="label">I Will Never Cast Out</span></div>
+  <div class="body">
+    <div>
+      <h3>"But I…" "I will never cast out."</h3>
+      <p class="idea">John Bunyan, poor and uneducated, wrote a whole book on John 6:37: <em>Come and Welcome to Jesus Christ</em> (1678).</p>
+    </div>
+    <ul class="points">
+      <li>Word by word: <strong>All</strong>, not most. <strong>The Father</strong> gives; it isn't a kind Son calming down an angry Father. <strong>Gives</strong>, not haggles. <strong>Will come</strong>: his purpose is never thwarted. <strong>Whoever</strong>: not robots; grace turns our desires. <strong>To me</strong>: to a person, not a set of doctrines or a church.</li>
+      <li>The Greek piles up two negatives: "I will not, not cast out." Bunyan says it was worded that strongly because we are so prone to fear rejection.</li>
+    </ul>
+    <div class="fig">
+      <h4>Bunyan's list of objections, and the single answer</h4>
+      <div class="flip">
+        <div class="q hd"><span>"But I…"</span><span></span><span>Christ</span></div>
+        <div class="q"><span>am a great sinner</span><span>→</span><span>I will never cast out</span></div>
+        <div class="q"><span>am an old, hard-hearted sinner</span><span>→</span><span>I will never cast out</span></div>
+        <div class="q"><span>have backslidden</span><span>→</span><span>I will never cast out</span></div>
+        <div class="q"><span>sinned against light and mercy</span><span>→</span><span>I will never cast out</span></div>
+        <div class="q"><span>have nothing good to bring</span><span>→</span><span>I will never cast out</span></div>
+      </div>
+      <p class="cap">Ortlund imagines the modern version: "I've really messed up." I know. "It's not just my past, it's my present." I understand. "My offences are against you." Then I'm the one most suited to forgive them.</p>
+    </div>
+    <ul class="points">
+      <li>Every human friend has a limit. With Christ, our sins are the very résumé items that qualify us.</li>
+      <li>It's not "whoever comes with enough contrition" or "with redoubled effort". Ortlund's two-year-old son grips his hand walking into a pool, but soon it's the father holding the boy.</li>
+      <li>More than the "perseverance of the saints": the perseverance of Christ's <em>heart</em>. Not only decree, but desire. His heart isn't a rental where you're a tenant; you're a child. It isn't a ticking time bomb.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch7">
+  <div class="gutter"><span class="chno">7</span><span class="label">What Our Sins Evoke</span></div>
+  <div class="body">
+    <div>
+      <h3>Sin draws out his pity</h3>
+      <p class="idea">For those outside Christ, sin draws wrath. For those in Christ, it draws holy longing and tenderness.</p>
+    </div>
+    <ul class="points">
+      <li>Ortlund doesn't soften hell. Martyn Lloyd-Jones: we can't feel our own sin because sin builds a defence mechanism; only a glimpse of God shows it to us.</li>
+      <li>There is no "thing" called grace, stored up and dispensed. Grace is Christ himself coming to us.</li>
+      <li>The purer a heart, the more it is horrified by evil, and the more it is moved to help. A corrupt heart sits still and indifferent.</li>
+      <li>Goodwin: a father hates the loathsome disease, not the child, and the disease makes him pity the child more. Discipline exists, but it's physical therapy, not punishment.</li>
+      <li><strong>Hosea 11.</strong> Israel is "bent on turning away", yet God says his heart recoils within him: how can I give you up? "I am God and not a man… and I will not come in wrath." We expect "therefore I will come in wrath". His holiness is the very reason he won't.</li>
+      <li>It isn't our loveliness that wins his love. It's our unloveliness.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch8">
+  <div class="gutter"><span class="chno">8</span><span class="label">To the Uttermost</span></div>
+  <div class="body">
+    <div>
+      <h3>Jesus is praying for you right now</h3>
+      <p class="idea">Justification is what Christ did. Intercession is what he is doing. Ortlund calls it one of the most neglected doctrines in the church.</p>
+    </div>
+    <ul class="points">
+      <li>Intercession doesn't mean the cross was unfinished. It applies what the cross achieved, "the constant hitting refresh of our justification" in heaven's court.</li>
+      <li>Nor does it mean the Father is reluctant. The Son intercedes because his heart is full, and the Father delights to say yes. Picture an older brother screaming encouragement at a race even though his little brother is already winning.</li>
+      <li>"To the uttermost" (<em>panteles</em>) appears elsewhere only for a woman bent double for eighteen years. To-the-uttermost sinners need a to-the-uttermost Saviour. We tend to read it as "save for the most part" and quietly add our own contribution.</li>
+      <li>We all have one dark pocket we doubt forgiveness reaches. Those crevices are where he loves us most.</li>
+      <li>Like a plane towing a glider, he never releases us to glide the rest of the way. Louis Berkhof: he prays for us even when our own prayer life is poor. What if you heard him praying for you in the next room?</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch9">
+  <div class="gutter"><span class="chno">9</span><span class="label">An Advocate</span></div>
+  <div class="body">
+    <div>
+      <h3>Raise no defence</h3>
+      <p class="idea">An intercessor stands between two parties. An advocate crosses over and stands on your side.</p>
+    </div>
+    <div class="fig">
+      <h4>Three things Christ does for you now</h4>
+      <div class="steps3 c-p1">
+        <div><b>Sympathizes</b><span>Hebrews 4:15. He feels your weakness with you, from the inside.</span></div>
+        <div><b>Intercedes</b><span>Hebrews 7:25. Always, for our sinfulness in general. Bunyan: as priest he goes before.</span></div>
+        <div><b>Advocates</b><span>1 John 2:1. As occasion requires, for specific sins. Bunyan: as advocate he comes after, a reserve who stands up when we've fallen.</span></div>
+      </div>
+    </div>
+    <ul class="points">
+      <li>1 John says "so that you may not sin". Grace isn't morally indifferent. But a command alone would crush us. We need Christ as friend, not only king; beside us, not only over us.</li>
+      <li><em>Parakletos</em> is used five times, four of them for the Holy Spirit. Helper, Counsellor, Comforter: "advocate" comes closest.</li>
+      <li>He is for "anyone"; "we <em>have</em>" him now; and he is "righteous", which we are not. Even our repentance needs forgiving.</li>
+      <li>Ortlund names the dark pockets: the drinking, the lost temper, the shady finances, the people-pleasing that's really fear, the resentment, the pornography. Who is Jesus in the middle of it, not after? Bunyan: Satan had the first word, but Christ the last.</li>
+      <li>We are natural self-advocates; children make excuses without being taught. What if you never had to defend yourself again? Bunyan: lay your hand on your mouth and be silent.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch10">
+  <div class="gutter"><span class="chno">10</span><span class="label">The Beauty of His Heart</span></div>
+  <div class="body">
+    <div>
+      <h3>Lovely, not only true</h3>
+      <p class="idea">In August 1740, Jonathan Edwards preached to the children of his church, ages one to fourteen. His first reason to love Jesus above all: no love is as great as the love in his heart.</p>
+    </div>
+    <ul class="points">
+      <li>Edwards: parents' kindness is nothing like Christ's; it's a candle next to the sun.</li>
+      <li>What wins hearts isn't God's greatness, which may overwhelm but leaves our resistance intact. It's one glimpse of his beauty, which bows the will.</li>
+      <li>Sound doctrine exists to preserve God's beauty, the way a good lens exists to capture what you photograph.</li>
+      <li>"Romance the heart of Jesus": make unhurried quiet to ponder who he is. Older saints may have got where they are by being won over, feeling his love and not just knowing it.</li>
+      <li>For parents: the goal is that children leave home at eighteen unable to believe their sins and sufferings repel Christ. Ortlund says his own father didn't force this on him; he drew him in.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch11">
+  <div class="gutter"><span class="chno">11</span><span class="label">The Emotional Life of Christ</span></div>
+  <div class="body">
+    <div>
+      <h3>Perfect compassion, perfect anger</h3>
+      <p class="idea">Jesus is still human and always will be. So the feelings we see in the Gospels show who he is toward us today.</p>
+    </div>
+    <ul class="points">
+      <li>The Heidelberg Catechism: in Christ "we have our own flesh in heaven". The Council of Chalcedon (451) called him truly God and truly man, not a blend. Emotions aren't a product of the fall.</li>
+      <li>B. B. Warfield's 1912 essay on Christ's emotions: compassion is the one most often attributed to him.</li>
+      <li>In Bangalore, Ortlund saw a leper sitting in a cardboard box, fingers eaten away, and felt only tepid compassion. Fallen emotions underreact as well as overreact. What would unfiltered compassion feel like?</li>
+      <li><strong>Anger.</strong> A morally perfect being can't be indifferent to evil. The father who loves his daughter most is the angriest when she's mistreated. Jesus' woes on the Pharisees came from love for the people they burdened. He wove the whip for the temple himself; the money-changers were the ones really overturning things.</li>
+      <li>At Lazarus' tomb, Warfield reads the Greek as rage, at death and at the one who holds its power.</li>
+      <li>Are you angry about a wrong done to you? He is angry with you, more than you, and without sin. Let him be angry on your behalf, release your debtor, and breathe again.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p1" id="ch12">
+  <div class="gutter"><span class="chno">12</span><span class="label">A Tender Friend</span></div>
+  <div class="body">
+    <div>
+      <h3>A friend with no limit</h3>
+      <p class="idea">His enemies called him "a friend of tax collectors and sinners" as an insult. It's only an insult if you don't count yourself among them.</p>
+    </div>
+    <ul class="points">
+      <li>Friendship, especially between men, has thinned out; Ortlund cites research showing richer male friendship in colonial America.</li>
+      <li>Picture your relationships as rings around a bullseye. Some of us have no one at the centre, no one safe enough to tell everything. Even in good marriages people aren't "naked in soul".</li>
+      <li>Revelation 3:20 is addressed to Christians called wretched, poor, blind and naked: I stand at the door and knock, and will eat with them. With a good friend, you can just sit together without filling the silence.</li>
+      <li>John 15:15: friends are those he tells everything. Sibbes lists the marks of friendship as mutual consent, sympathy, freedom to share secrets, comfort and honour. "As he is our friend, so he is our king."</li>
+      <li>Human friendship still matters; everyone gets lonely, introverts too. His friendship doesn't remove the ache, but it takes out the sting. He won't even welcome us coolly.</li>
+    </ul>
+  </div>
+</article>
+
+<div class="part c-p2" id="trinity">
+  <span class="label partno">Part three · Chapters 13–14</span>
+  <h2>Not a gentle Son and a <em>stern</em> Father</h2>
+  <p class="lede">Goodwin: the Son, manifest in the flesh, expresses what was in the heart of all three.</p>
+</div>
+
+<article class="chapter c-p2" id="ch13">
+  <div class="gutter"><span class="chno">13</span><span class="label">Why the Spirit?</span></div>
+  <div class="body">
+    <div>
+      <h3>From postcard to beach</h3>
+      <p class="idea">To the familiar list of what the Spirit does, Ortlund adds one: he makes us actually feel Christ's heart.</p>
+    </div>
+    <ul class="points">
+      <li>The Spirit regenerates, convicts, gifts, leads, bears fruit, kills sin, prays for us and transforms us. He also moves Christ's heart from heard to seen, to felt, to enjoyed. A child told he's loved, versus a child swept up in a hug.</li>
+      <li>John 16: "it is to your advantage that I go away". The disciples' hearts were full of sorrow; the Spirit is how Jesus leaves bodily but leaves his heart behind. Goodwin: the Spirit will tell you nothing but stories of my love.</li>
+      <li>He is a person who can be grieved. He never exaggerates Christ's love; like binoculars at a ballgame, he just brings it closer to its true size.</li>
+      <li>He does this once at conversion, and ten thousand times afterward, whenever sin, folly or boredom make us drift.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p2" id="ch14">
+  <div class="gutter"><span class="chno">14</span><span class="label">Father of Mercies</span></div>
+  <div class="body">
+    <div>
+      <h3>Whoever has seen me has seen the Father</h3>
+      <p class="idea">Tozer: what comes into our minds when we think about God is the most important thing about us.</p>
+    </div>
+    <ul class="points">
+      <li>Legally, the Father's wrath had to be satisfied. But in desire, the Father was as eager for our rescue as the Son. Theologians call their eternal agreement the covenant of redemption. The Father needed no more persuading than the Son.</li>
+      <li>2 Corinthians 1:3: he "begets" mercies the way fathers beget children; there's a family resemblance. James 5:11 calls him literally "much-compassionate".</li>
+      <li>Goodwin pictures God's mercies as a shop full of boxes, the promises: for a hard heart, tender mercies; for a dead heart, reviving mercy; for a sick soul, healing.</li>
+      <li>Your earthly father, good or bad, is either a faint pointer to God or a photo negative of him.</li>
+      <li>John Flavel: God is far more tender toward you than you are toward yourself.</li>
+    </ul>
+  </div>
+</article>
+
+<div class="part c-p3" id="old">
+  <span class="label partno">Part four · Chapters 15–18</span>
+  <h2>Jesus adds <em>sharpness</em>, not new content</h2>
+  <p class="lede">The gentle and lowly Christ is where the Old Testament was heading all along. Calvin: the Old Testament is the shadow, true but dim; the New is the substance.</p>
+</div>
+
+<article class="chapter c-p3" id="ch15">
+  <div class="gutter"><span class="chno">15</span><span class="label">Natural and Strange Work</span></div>
+  <div class="body">
+    <div>
+      <h3>He does not afflict from his heart</h3>
+      <p class="idea">God is sovereign over everything painful, and yet he sends affliction with a kind of divine reluctance.</p>
+    </div>
+    <div class="fig">
+      <h4>The centre of Lamentations</h4>
+      <svg class="wide" viewBox="0 0 480 200" role="img" aria-label="Bar chart of the five chapters of Lamentations by number of verses: chapter 1, 22; chapter 2, 22; chapter 3, 66; chapter 4, 22; chapter 5, 22. Verse 33 of chapter 3 is marked as the exact middle of the book.">
+        <g font-size="11">
+          <rect x="10" y="118" width="70" height="44" rx="3" style="fill:color-mix(in srgb, var(--p3) 35%, var(--card))"/><text x="45" y="182" text-anchor="middle">ch. 1 · 22</text>
+          <rect x="100" y="118" width="70" height="44" rx="3" style="fill:color-mix(in srgb, var(--p3) 35%, var(--card))"/><text x="135" y="182" text-anchor="middle">ch. 2 · 22</text>
+          <rect x="190" y="30" width="100" height="132" rx="3" style="fill:var(--p3)"/><text x="240" y="182" text-anchor="middle" class="t-ink">ch. 3 · 66</text>
+          <rect x="310" y="118" width="70" height="44" rx="3" style="fill:color-mix(in srgb, var(--p3) 35%, var(--card))"/><text x="345" y="182" text-anchor="middle">ch. 4 · 22</text>
+          <rect x="400" y="118" width="70" height="44" rx="3" style="fill:color-mix(in srgb, var(--p3) 35%, var(--card))"/><text x="435" y="182" text-anchor="middle">ch. 5 · 22</text>
+        </g>
+        <line x1="240" y1="14" x2="240" y2="162" style="stroke:var(--card)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="300" y="22" font-size="12" class="t-ink">3:33, the exact middle:</text>
+        <text x="300" y="38" font-size="11.5">"not from his heart"</text>
+      </svg>
+      <p class="cap">Verse counts in the five poems of Lamentations, written after Babylon destroyed Jerusalem in 587 BC. Ortlund reads the middle verse of the middle chapter as the whole book in a nutshell.</p>
+    </div>
+    <ul class="points">
+      <li>The premise: God is sovereign over the stubbed toe, the poison ivy, the backstabbing friend, the chronic neck pain, the child vomiting at 2 a.m., the depression. The statement: he doesn't do it from his heart.</li>
+      <li>Goodwin: in punishing there is "a kind of violence done to himself"; mercy he shows with his whole heart and soul (Jeremiah 32:41). Isaiah 28 calls judgment his "strange" work.</li>
+      <li>Catch Ortlund off guard and grumpiness leaps out. Catch God off guard and what leaps out is blessing.</li>
+      <li>These men weren't soft. Edwards preached "Sinners in the Hands of an Angry God". Goodwin spoke 357 times at the Westminster Assembly, which wrote hell into its confession. They saw both, and their influence comes from having felt God's heart. Left to ourselves we flip it: mercy strange, judgment natural.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p3" id="ch16">
+  <div class="gutter"><span class="chno">16</span><span class="label">The Lord, the Lord</span></div>
+  <div class="body">
+    <div>
+      <h3>His glory is his goodness</h3>
+      <p class="idea">Moses asks to see God's glory. God answers: I will make all my goodness pass before you.</p>
+    </div>
+    <div class="figrow">
+      <div class="fig">
+        <h4>Exodus 34: how far each reaches</h4>
+        <svg viewBox="0 0 420 210" role="img" aria-label="Bar comparison from Exodus 34:6-7. Steadfast love is kept for a thousand generations, shown as a long bar. Iniquity is visited to the third and fourth generation, shown as a very short bar.">
+          <text x="0" y="22" font-size="12" class="t-mute">HOW FAR IT REACHES</text>
+          <text x="0" y="62" font-size="13" class="t-ink">steadfast love</text>
+          <rect x="0" y="72" width="420" height="26" rx="4" style="fill:var(--p1)"/>
+          <text x="410" y="90" text-anchor="end" font-size="12.5" style="fill:var(--card)">to a thousand generations</text>
+          <text x="0" y="136" font-size="13" class="t-ink">consequences of sin</text>
+          <rect x="0" y="146" width="16" height="26" rx="4" style="fill:var(--p4)"/>
+          <text x="24" y="164" font-size="12.5">to the third and fourth</text>
+          <text x="0" y="200" font-size="11" class="t-mute">schematic, not to scale</text>
+        </svg>
+        <p class="cap">The prophets quote this passage again and again; the scholar Walter Brueggemann calls it Israel's credo. Owen notes that severity is mentioned only at the very end.</p>
+      </div>
+      <div class="fig">
+        <h4>What needs provoking</h4>
+        <div class="compare">
+          <div class="c-p3"><h5>God</h5><ul><li>"Provoked to anger": dozens of times</li><li>"Provoked to love": never</li><li>Slow to anger = literally "long of nostrils"</li></ul></div>
+          <div class="c-p4"><h5>Us</h5><ul><li>Anger needs no provoking</li><li>Love does: "provoke one another to love" (Hebrews 10:24)</li><li>Short-nosed, like a snorting bull</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <ul class="points">
+      <li>The first two words God uses for himself are "merciful and gracious", just as the only two Jesus uses are "gentle and lowly". Not "exacting and precise", nor "tolerant and overlooking", nor "disappointed and frustrated".</li>
+      <li><em>Hesed</em>, steadfast love, is covenant commitment that never throws up its hands. "Thousands" means a thousand generations: no expiry date.</li>
+      <li>God is not a softie; we reap what we sow. But his mercy far outruns the consequences of sin.</li>
+      <li>It takes many sermons and much suffering to believe this. Perhaps Satan's greatest victory in your life isn't a sin, but the dark thoughts about God's heart that lead you there.</li>
+      <li>When Jesus walks on the water, Mark says he "meant to pass by" the disciples, the same word used four times for God passing by Moses. Exodus 34 in 2D becomes Jesus in 3D.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p3" id="ch17">
+  <div class="gutter"><span class="chno">17</span><span class="label">His Ways Are Not Our Ways</span></div>
+  <div class="body">
+    <div>
+      <h3>The surprise is his compassion</h3>
+      <p class="idea">Usually quoted with a shrug about mysterious providence. In Isaiah 55 it means: he pardons far beyond how you would.</p>
+    </div>
+    <ul class="points">
+      <li>Seek him, return, and he will "abundantly pardon". Then verses 8–9 explain why: his thoughts aren't ours. Calvin: nothing troubles the conscience more than thinking God is like us.</li>
+      <li>A seven-year-old gets a birthday present and runs for his piggy bank to pay his father back. We are far more tit-for-tat than we realise.</li>
+      <li>A grandson shown a $100 bill decides grandpa must be rich, without knowing about the billions.</li>
+      <li>"As high as the heavens are above the earth" appears elsewhere only in Psalm 103:11, about steadfast love.</li>
+      <li>He can turn the worst parts of your past into the brightest parts of your future, but you have to bring him the mess. Isaiah 57:15: the High and Holy One lives with the lowly.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p3" id="ch18">
+  <div class="gutter"><span class="chno">18</span><span class="label">Yearning Bowels</span></div>
+  <div class="body">
+    <div>
+      <h3>"Is he my darling child?"</h3>
+      <p class="idea">After twenty-nine chapters of indictment, Jeremiah's "Book of Consolation" (chapters 30–33) opens God's heart.</p>
+    </div>
+    <ul class="points">
+      <li>Jeremiah 31:20: "Is Ephraim my dear son, my darling child?" A declaration in the form of a gentle question. "Remember" here is the opposite of forsaking, not of forgetting.</li>
+      <li>The word for heart here means the innards; old translations said "bowels". The verb means restless, roaring, turbulent. And "I will surely have mercy" doubles the verb for emphasis.</li>
+      <li>He yearns not for the curated version of you that you show online, but for the real you underneath.</li>
+      <li>Being stern with ourselves feels morally serious. But a "decaffeinated" view of God's heart isn't biblical.</li>
+      <li>Goodwin's logic: love feels pity in proportion to the beloved's misery. Sin is our greatest misery, so his love is most intense toward us in our sin, not only in our suffering.</li>
+      <li>At the cross, God truly "spoke against" his dear Son, so that he could "remember" us. Ortlund: repent of your small thoughts of God's heart, and let him love you.</li>
+    </ul>
+  </div>
+</article>
+
+<div class="part c-p4" id="end">
+  <span class="label partno">Part five · Chapters 19–23</span>
+  <h2>Loved then, loved <em>now</em>, loved forever</h2>
+  <p class="lede">The last chapters take on the fear that God forgave the old sins but is quietly running out of patience with the new ones.</p>
+</div>
+
+<article class="chapter c-p4" id="ch19">
+  <div class="gutter"><span class="chno">19</span><span class="label">Rich in Mercy</span></div>
+  <div class="body">
+    <div>
+      <h3>A billionaire in mercy</h3>
+      <p class="idea">Ephesians 2: verses 1–3 are the problem (dead), verses 5–6 the solution (made alive), and verse 4 the reason: God is rich in mercy.</p>
+    </div>
+    <ul class="points">
+      <li>Nowhere else is God called rich in anything. "Being" rich, not becoming. Our withdrawals make his fortune grow, because mercy is who he is.</li>
+      <li>Goodwin: if anyone suggests God might cast off his people, he rejects it with indignation. Accusation only moves him to bless more. His love is "invincible".</li>
+      <li>Christ didn't come to mend the wounded, wake the sleepy or inspire the bored, but to raise the dead. Paul, a blameless Pharisee, counts himself among the dead too: you can be an immoral dead person or a moral one.</li>
+      <li>Titus 2:11: "grace appeared". Sibbes: Christ is pure grace clothed in our nature. You are seated with him in heaven; to undo you, he'd have to be put back in the tomb.</li>
+      <li>If you've been mistreated, the evidence of his mercy isn't your life but his: betrayed and abandoned in your place. If you've squandered his mercy, he pours out more.</li>
+      <li>Your places of deepest shame are not hotels mercy passes through, but homes it lives in. What makes you cringe most makes him hug hardest.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p4" id="ch20">
+  <div class="gutter"><span class="chno">20</span><span class="label">Law-ish Hearts, Lavish Heart</span></div>
+  <div class="body">
+    <div>
+      <h3>Live from his heart, not for it</h3>
+      <p class="idea">Every morning, swap the orphan mindset for the settled fact of adoption.</p>
+    </div>
+    <div class="story c-p4">
+      <span class="label">The parable · the twelve-year-old</span>
+      <p>A boy in a loving family starts trying to secure his place: one week he forges a new birth certificate, the next he scrubs the kitchen, the next he imitates his dad. His father says: calm down. You didn't do anything to get into this family, and you can't do anything to get out. You are our son. Period.</p>
+    </div>
+    <ul class="points">
+      <li>Galatians: grace isn't only the gateway into the Christian life but the pathway. John Newton, 1767: most of our complaints come from unbelief and "a legal spirit".</li>
+      <li>A closed heating vent on a winter day: the warmth is in the ducts, but your room stays cold. Galatians opens the vent.</li>
+      <li>Paul says those "of works" are under a curse. You can preach against earning God's favour from an "of works" heart. It shows up as score-keeping, fear-stuffing and control, and its root isn't childhood or personality type but a gospel deficit.</li>
+      <li>Clouds don't stop the sun shining. For those in Christ, the final judgment has already happened, at the cross.</li>
+    </ul>
+    <div class="fig">
+      <h4>Two ways to live the Christian life</h4>
+      <div class="flip">
+        <div class="q hd"><span>For his heart</span><span></span><span>From his heart</span></div>
+        <div class="q"><span>earning the smile of God</span><span>→</span><span>starting from it</span></div>
+        <div class="q"><span>orphan, trying to stay</span><span>→</span><span>child, already home</span></div>
+        <div class="q"><span>vent closed</span><span>→</span><span>vent open</span></div>
+        <div class="q"><span>"how could I, again?"</span><span>→</span><span>"he is glad I came back"</span></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="chapter c-p4" id="ch21">
+  <div class="gutter"><span class="chno">21</span><span class="label">He Loved Us Then</span></div>
+  <div class="body">
+    <div>
+      <h3>Not a flustered love</h3>
+      <p class="idea">Many believers picture God loving them with slightly raised eyebrows: after all I've done, still?</p>
+    </div>
+    <ul class="points">
+      <li>Romans 5 says it three times: Christ died for us while we were weak, while we were sinners, while we were enemies. He didn't meet us halfway.</li>
+      <li>"God shows his love": he puts it beyond question. Edwards: an ocean without shores or bottom.</li>
+      <li>Paul's main point is "much more": if he saved us as enemies, how much more will he keep us as children? Conversion "invincibilizes" your future. Flavel: he didn't choose you because you were high; he won't forsake you because you're low.</li>
+      <li>Your pain over sinning is itself proof of adoption; a cold heart wouldn't care. Repent thoroughly, but reject the whisper that his heart has cooled. His deepest disappointment is with your tepid thoughts of him.</li>
+      <li>We will be less sinful in heaven, but not more secure. Spurgeon: you've often left him; has he ever left you?</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p4" id="ch22">
+  <div class="gutter"><span class="chno">22</span><span class="label">To the End</span></div>
+  <div class="body">
+    <div>
+      <h3>He came to the cliff and walked over</h3>
+      <p class="idea">We love until we're betrayed, up to a limit. "Having loved his own… he loved them to the end."</p>
+    </div>
+    <ul class="points">
+      <li>Romans 5 says forsaking us would breach God's justice; John 13 says it would breach Christ's own heart.</li>
+      <li>What lay ahead, compared with his ministry so far, was like drowning compared with drizzle. A three-year-old can't grasp a spouse's betrayal; we can't grasp "the iniquity of us all" falling on one man.</li>
+      <li>Ortlund suspects, and flags it as speculation, that what broke him wasn't the physical torture but losing the felt love of the Father. Warfield: he died not of the cross but of a broken heart. A footnote clarifies that the Son lost the experience of the Father's love, not the love itself.</li>
+      <li>Richard Bauckham notes Jesus cried Psalm 22 in Aramaic, his own language: every human cry of forsakenness funnelled into his.</li>
+      <li>Bunyan: the King of glory sets his heart on people Scripture calls worms, shadows and vapours. His love needs no beauty in us. It isn't an arrow that falls to the ground, but an avalanche that gathers speed.</li>
+      <li>For his own: no exit strategy, no prenup. Bunyan: to the end of their lives, their sins, their temptations, their fears.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="chapter c-p4" id="ch23">
+  <div class="gutter"><span class="chno">23</span><span class="label">Buried in His Heart</span></div>
+  <div class="body">
+    <div>
+      <h3>This life is the worst it will get</h3>
+      <p class="idea">Edwards: God created the world so that his Son could have a bride to pour his heart out on.</p>
+    </div>
+    <ul class="points">
+      <li>We exist to glorify God, the way a car runs on petrol, not orange juice. One way he is glorified forever: his grace shown to sinners. Ephesians 2:7, "in the coming ages… the immeasurable riches of his grace in kindness toward us".</li>
+      <li>At the funeral of the missionary David Brainerd, who died in Edwards' home in 1747, Edwards said the saints will see Christ's majesty and his mildness together, and "swim in the ocean of love".</li>
+      <li>We will walk through the wardrobe into Narnia and never once be told, "Enjoy this, but remember you don't deserve it." Our fallenness becomes part of the glory. Even the squeaky-clean will discover the pride deep inside them.</li>
+      <li>"Kindness" is the same word as the "easy" yoke of Matthew 11. Not measurable, middle-class grace.</li>
+      <li>C. S. Lewis: heaven works backwards and turns even agony into glory. Owen: he loves life into us.</li>
+      <li>For those outside Christ, this life is the best it will ever be. For those in him, it's the worst.</li>
+    </ul>
+  </div>
+</article>
+
+<section id="toolkit">
+  <div class="sec-head">
+    <span class="label">Epilogue · What now?</span>
+    <h2>Don't apply it. Bask in it.</h2>
+    <p class="lede">Ortlund's answer to "how do I apply this?" is: you don't. Someone from the Arctic who wins a beach holiday doesn't ask how to apply the sun; he basks. There's one thing to do: come to him. Goodwin: he is more glad of us than we can be of him. If you knew his heart, you would.</p>
+  </div>
+  <div class="toolkit">
+    <div class="col c-p1">
+      <h3>When you fail</h3>
+      <div class="tk"><b>Go straight to him</b><span>Don't clean up first. Your burden is your qualification.</span></div>
+      <div class="tk"><b>Raise no defence</b><span>Your advocate is already on your side of the courtroom.</span></div>
+      <div class="tk"><b>Check for projection</b><span>Is this God's impatience, or mine painted onto him?</span></div>
+    </div>
+    <div class="col c-p2">
+      <h3>When you suffer</h3>
+      <div class="tk"><b>He co-suffers</b><span>No pep talk from heaven, but a friend who can't keep his distance.</span></div>
+      <div class="tk"><b>Let him be angry</b><span>For wrongs done to you, let his sinless anger replace yours, and release your debtor.</span></div>
+      <div class="tk"><b>Ask the Spirit</b><span>Pray to feel his heart, not just know about it.</span></div>
+    </div>
+    <div class="col c-p3">
+      <h3>Verses to carry</h3>
+      <div class="tk"><b>Matthew 11:28–30</b><span>Come, learn, rest.</span></div>
+      <div class="tk"><b>John 6:37</b><span>Whoever comes will never be cast out.</span></div>
+      <div class="tk"><b>Exodus 34:6</b><span>Merciful, gracious, slow to anger.</span></div>
+      <div class="tk"><b>Lamentations 3:33</b><span>Not from his heart.</span></div>
+    </div>
+    <div class="col c-p4">
+      <h3>Every morning</h3>
+      <div class="tk"><b>From, not for</b><span>Start from his smile instead of working toward it.</span></div>
+      <div class="tk"><b>Romance his heart</b><span>Make unhurried quiet to ponder who he is.</span></div>
+      <div class="tk"><b>Your anguish is his home</b><span>Where you feel most defeated is where he lives with you. Go to him.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Book notes on <em>Gentle and Lowly: The Heart of Christ for Sinners and Sufferers</em> by Dane C. Ortlund (Crossway, 2020), written after reading the whole book. Summary and diagrams in my own words.</p>
+  <p><a href="../">kaig78.github.io/public</a></p>
+</footer>
+
+</div>
+</body>
+</html>
